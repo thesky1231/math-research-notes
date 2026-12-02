@@ -1,3 +1,8 @@
+/-
+Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+Adapted from the upstream statement by retaining its four definitions.
+Licensed under Apache 2.0. See ../upstream-license/LICENSE and NOTICE.
+-/
 import Mathlib
 
 /-! The following definitions are from the Left to Solve formalization of Gordon Hamilton’s OEIS A382518,
