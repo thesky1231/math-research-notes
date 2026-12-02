@@ -1,6 +1,6 @@
 name = "math_research_notes"
 version = "0.1.0"
-defaultTargets = ["GraphCounting", "TreeRipping", "DominatingPair", "LatticeColoring"]
+defaultTargets = ["GraphCounting", "TreeRipping", "DominatingPair", "LatticeColoring", "SmoothPrimeIndices"]
 
 [[require]]
 name = "mathlib"
@@ -26,3 +26,7 @@ roots = ["Rounding"]
 name = "LatticeColoring"
 srcDir = "lattice-coloring"
 roots = ["LatticeColoring.Definitions", "LatticeColoring.Existence", "LatticeColoring.Finite", "LatticeColoring.Checkerboard", "LatticeColoring.BinGeometry", "LatticeColoring.BinFrame", "LatticeColoring.BinPatterns", "LatticeColoring.ThirdBin", "LatticeColoring.OddBins"]
+
+[[lean_lib]]
+name = "SmoothPrimeIndices"
+srcDir = "prime-factor-indices"
