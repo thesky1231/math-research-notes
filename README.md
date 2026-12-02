@@ -34,6 +34,10 @@ Given a graph, select two dominating sets to minimize the sum of their sizes plu
 
 Let $a(n)$ be the fewest signed entries in Pascal row $n$ that sum to the Fibonacci number $F_n$. On each parity separately, arbitrarily large rows require more entries than any given constant times any fixed power of the logarithm of the row number. The proof quantifies an earlier lower bound of @connoranderson using a choice of repunit length that depends on the split prime. The linear upper-bound conjecture is still open. [OEIS A399743](https://oeis.org/A399743) · [Earlier repunit bound](https://github.com/lefttosolve2/open-math-agents/pull/36770) · [Proof and attribution](fibonacci-cost/Proof.md) · [Lean](fibonacci-cost/HuberGrowth.lean)
 
+## Structured blocks in Pierce expansions
+
+For a Pierce expansion, a period in the quotient increments bounds the block length logarithmically. Controlled signs of higher differences give a binomial lower bound on the first remainder. If the two coordinates of sampled remainder pairs each follow an arithmetic progression, the last quotient is at least $2^N$ after $N$ such steps. The unrestricted conjecture remains open. [Theorems, verification and prior work](pierce/README.md)
+
 ## Reproduce the checks
 
 Use Lean 4.33.1 with the mathlib revision in `lake-manifest.json`, and Python 3.10 or later. From the repository root run

@@ -1,6 +1,6 @@
 name = "math_research_notes"
 version = "0.1.0"
-defaultTargets = ["GraphCounting", "TreeRipping", "DominatingPair", "LatticeColoring", "SmoothPrimeIndices"]
+defaultTargets = ["GraphCounting", "TreeRipping", "DominatingPair", "LatticeColoring", "SmoothPrimeIndices", "PierceBlockBounds"]
 
 [[require]]
 name = "mathlib"
@@ -30,3 +30,7 @@ roots = ["LatticeColoring.Definitions", "LatticeColoring.Existence", "LatticeCol
 [[lean_lib]]
 name = "SmoothPrimeIndices"
 srcDir = "prime-factor-indices"
+
+[[lean_lib]]
+name = "PierceBlockBounds"
+srcDir = "pierce"
