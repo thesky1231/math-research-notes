@@ -1,6 +1,6 @@
 name = "math_research_notes"
 version = "0.1.0"
-defaultTargets = ["GraphCounting", "TreeRipping", "DominatingPair"]
+defaultTargets = ["GraphCounting", "TreeRipping", "DominatingPair", "LatticeColoring"]
 
 [[require]]
 name = "mathlib"
@@ -21,3 +21,8 @@ roots = ["Decoder", "GraphSeparation", "LeafDecoration", "BoardDegree", "Swap", 
 name = "DominatingPair"
 srcDir = "dominating-pair"
 roots = ["Rounding"]
+
+[[lean_lib]]
+name = "LatticeColoring"
+srcDir = "lattice-coloring"
+roots = ["LatticeColoring.Definitions", "LatticeColoring.Existence", "LatticeColoring.Finite", "LatticeColoring.Checkerboard", "LatticeColoring.BinGeometry", "LatticeColoring.BinFrame", "LatticeColoring.BinPatterns", "LatticeColoring.ThirdBin", "LatticeColoring.OddBins"]

@@ -1,6 +1,10 @@
 # Mathematical research notes
 
-Research on graph counting, approximation algorithms and signed binomial representations, with proofs, Lean sources and independent numerical checks. These are AI-assisted research notes published by the GitHub account owner. Codex assisted with the mathematical arguments, implementations, formalization and prior-work searches. The notes have not undergone peer review.
+Research on lattice geometry, graph counting, approximation algorithms and signed binomial representations, with proofs, Lean sources and independent numerical checks. These are AI-assisted research notes published by the GitHub account owner. Codex assisted with the mathematical arguments, implementations, formalization and prior-work searches. The notes have not undergone peer review.
+
+## Hamilton’s third greedy bin on the square lattice
+
+Every edge in the third greedy bin connects opposite colors of the square lattice. This proves Gordon Hamilton’s second conjecture for OEIS A382518 in the distinct-side convention of the Left to Solve statement. The Lean proof links the finite check through squared length 200 to five geometric cases covering every longer edge. It also constructs the greedy sequence and proves its uniqueness on positive indices. [Proof and verification](lattice-coloring/README.md)
 
 ## Labelled graphs with a prescribed number of edges and odd triples
 
