@@ -1,6 +1,6 @@
 # Mathematical research notes
 
-Two questions about exact graph counting, with proofs, Lean sources and independent numerical checks. These are AI-assisted research notes published by the GitHub account owner. Codex assisted with the mathematical arguments, implementations, formalization and prior-work searches. The notes have not undergone peer review.
+Research on exact graph counting and approximation algorithms, with proofs, Lean sources and independent numerical checks. These are AI-assisted research notes published by the GitHub account owner. Codex assisted with the mathematical arguments, implementations, formalization and prior-work searches. The notes have not undergone peer review.
 
 ## Labelled graphs with a prescribed number of edges and odd triples
 
@@ -12,7 +12,15 @@ McKay also asks about separating all four possible triple types. A second recurr
 
 Roland Bacher asks how many permutations of the vertices of a tree preserve exactly $k$ edges. The polynomial of these counts determines the maximum edge overlap of two input trees via one polynomial-time transformation and one query. The known NP-hardness of tree similarity then implies that a polynomial-time algorithm returning all coefficients would imply $\mathsf P=\mathsf{NP}$. Computing the constant term alone remains an open part of the original question. [Original question](https://mathoverflow.net/questions/209368/counting-vertex-permutations-of-a-finite-tree-which-rip-all-edges) · [Written reduction and prior work](tree-ripping/Proof.md)
 
-The Lean theorem proves that polynomial division recovers every hidden polynomial layer when their degree ranges are separated. Two further Lean modules construct the graph with pendant vertices and prove that every high coefficient comes entirely from core-preserving permutations. The rectangle hit formula, recovery of the two-tree optimum, and bit-complexity argument are given in the written proof. [Graph separation](tree-ripping/GraphSeparation.lean) · [Leaf construction](tree-ripping/LeafDecoration.lean) A separate program obtains the required coefficients by enumerating spanning-forest types on two constructed trees of 14 and 64 vertices. [Lean decoder](tree-ripping/Decoder.lean) · [Python checks](tree-ripping/check_reduction.py)
+A strengthening shows that even the leading segment of depth $N^\varepsilon$ is NP-hard for every fixed $\varepsilon>0$, whereas any fixed number of leading coefficients can be computed in polynomial time. [Proof of both bounds](tree-ripping/HighCoefficients.md)
+
+The Lean theorem proves that polynomial division recovers every hidden polynomial layer when their degree ranges are separated. Two further Lean modules construct the graph with pendant vertices and prove that every high coefficient comes entirely from core-preserving permutations. Lean also proves the maximum number of hits on the rectangle board and recovers the maximum overlap of the two input trees from the full-swap polynomial. The formula for all hit coefficients, the full factorization and the bit-complexity argument are proved in the note. [Graph separation](tree-ripping/GraphSeparation.lean) · [Leaf construction](tree-ripping/LeafDecoration.lean) · [Rectangle degree](tree-ripping/BoardDegree.lean) · [Maximum overlap](tree-ripping/Swap.lean)
+
+A separate program obtains the required coefficients by enumerating spanning-forest types on two constructed trees of 14 and 64 vertices. [Lean decoder](tree-ripping/Decoder.lean) · [Python checks](tree-ripping/check_reduction.py)
+
+## Two dominating sets with an overlap penalty
+
+Given a graph, select two dominating sets to minimize the sum of their sizes plus the size of their intersection. A deterministic rounding algorithm achieves ratio $H_{2(\Delta+1)}+1$ for maximum degree $\Delta$, where $H_j$ is a harmonic number. The leading logarithmic term is optimal under the usual P versus NP assumption. The proof credits the original twin construction for the hardness direction. Lean checks the local rounding costs, miss-probability product bound and final approximation inequality. The note gives the full derandomization proof. A reference implementation accepts a JSON graph and checks a fractional LP optimality certificate and returns both sets. [Original question](https://math.stackexchange.com/questions/4781908/is-there-an-algorithm-for-this-variant-of-the-dominating-set-problem) · [Proof and algorithm](dominating-pair/Proof.md) · [Lean](dominating-pair/Rounding.lean) · [Python](dominating-pair/approximate.py)
 
 ## Reproduce the checks
 
@@ -24,6 +32,9 @@ lake build
 python graph-counting/parity.py
 python graph-counting/four_profiles.py
 python tree-ripping/check_reduction.py
+python tree-ripping/high_coefficients.py --verify
 ```
+
+The dominating-set test additionally uses SymPy 1.14.0. Install it with `python -m pip install sympy==1.14.0` and run `python dominating-pair/verify.py` to compare against exact optima on all labelled graphs through five vertices.
 
 The parity script compares every coefficient through seven vertices with an independent Gray-code enumeration. At eight and nine vertices it checks the total count, the edge-count marginals, complement symmetry and the number of occupied cells. To print the four-type table for six vertices, run `python graph-counting/four_profiles.py --n 6`.

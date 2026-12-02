@@ -1,6 +1,6 @@
 name = "math_research_notes"
 version = "0.1.0"
-defaultTargets = ["GraphCounting", "TreeRipping"]
+defaultTargets = ["GraphCounting", "TreeRipping", "DominatingPair"]
 
 [[require]]
 name = "mathlib"
@@ -15,4 +15,9 @@ roots = ["FrontierDecision", "GraphCounts", "Coefficients", "FrontierSize"]
 [[lean_lib]]
 name = "TreeRipping"
 srcDir = "tree-ripping"
-roots = ["Decoder", "GraphSeparation", "LeafDecoration"]
+roots = ["Decoder", "GraphSeparation", "LeafDecoration", "BoardDegree", "Swap", "HighCoefficientPadding"]
+
+[[lean_lib]]
+name = "DominatingPair"
+srcDir = "dominating-pair"
+roots = ["Rounding"]
