@@ -10,9 +10,9 @@ rev = "0df444a360eaa60ab8c11dca51a86af692955474"
 [[lean_lib]]
 name = "GraphCounting"
 srcDir = "graph-counting"
-roots = ["FrontierDecision", "GraphCounts"]
+roots = ["FrontierDecision", "GraphCounts", "Coefficients", "FrontierSize"]
 
 [[lean_lib]]
 name = "TreeRipping"
 srcDir = "tree-ripping"
-roots = ["Decoder"]
+roots = ["Decoder", "GraphSeparation", "LeafDecoration"]
