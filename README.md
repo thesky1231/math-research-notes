@@ -1,0 +1,29 @@
+# Mathematical research notes
+
+Two questions about exact graph counting, with proofs, Lean sources and independent numerical checks. These are AI-assisted research notes published by the GitHub account owner. Codex assisted with the mathematical arguments, implementations, formalization and prior-work searches. The notes have not undergone peer review.
+
+## Labelled graphs with a prescribed number of edges and odd triples
+
+Brendan McKay asks how to count labelled graphs by their edge count and the number of vertex triples inducing one or three edges. A recurrence computes the entire joint distribution in $2^{\lfloor n^2/4\rfloor}\operatorname{poly}(n)$ bit operations using $2^{\lfloor(n-1)^2/4\rfloor}\operatorname{poly}(n)$ space. Brute force examines $2^{\binom n2}$ graphs. The recurrence switches at one distinguished vertex and stores transformed crossing edges, retaining enough information to recover the original edge count. Lean proves that the transfer gives precisely the weighted sum over all labelled graphs. The resource bounds are proved in the note. [Original question](https://mathoverflow.net/questions/194345/counting-labelled-graphs-according-to-sets-of-size-3) · [Proof](graph-counting/Proof.md) · [Lean counting theorem](graph-counting/GraphCounts.lean) · [Transfer recurrence](graph-counting/FrontierDecision.lean) · [Python](graph-counting/parity.py)
+
+McKay also asks about separating all four possible triple types. A second recurrence computes that distribution with peak time $2^{\lfloor(n+1)^2/4\rfloor-1}\operatorname{poly}(n)$ for $n\ge1$. It applies the known line-graph path decomposition directly. The note gives a proof and the script checks every coefficient through six vertices. [Four-type recurrence](graph-counting/FourProfiles.md) · [Python](graph-counting/four_profiles.py)
+
+## The ripping polynomial of an arbitrary tree
+
+Roland Bacher asks how many permutations of the vertices of a tree preserve exactly $k$ edges. The polynomial of these counts determines the maximum edge overlap of two input trees via one polynomial-time transformation and one query. The known NP-hardness of tree similarity then implies that a polynomial-time algorithm returning all coefficients would imply $\mathsf P=\mathsf{NP}$. Computing the constant term alone remains an open part of the original question. [Original question](https://mathoverflow.net/questions/209368/counting-vertex-permutations-of-a-finite-tree-which-rip-all-edges) · [Written reduction and prior work](tree-ripping/Proof.md)
+
+The Lean theorem proves that polynomial division recovers every hidden polynomial layer when their degree ranges are separated. The graph construction, the separation inequalities and the complexity argument are given in the written proof. A separate program obtains the required coefficients by enumerating spanning-forest types on two constructed trees of 14 and 64 vertices. [Lean decoder](tree-ripping/Decoder.lean) · [Python checks](tree-ripping/check_reduction.py)
+
+## Reproduce the checks
+
+Use Lean 4.33.1 with the mathlib revision in `lake-manifest.json`, and Python 3.10 or later. From the repository root run
+
+```sh
+lake exe cache get
+lake build
+python graph-counting/parity.py
+python graph-counting/four_profiles.py
+python tree-ripping/check_reduction.py
+```
+
+The parity script compares every coefficient through seven vertices with an independent Gray-code enumeration. At eight and nine vertices it checks the total count, the edge-count marginals, complement symmetry and the number of occupied cells. To print the four-type table for six vertices, run `python graph-counting/four_profiles.py --n 6`.
