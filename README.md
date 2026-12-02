@@ -1,6 +1,6 @@
 # Mathematical research notes
 
-Research on exact graph counting and approximation algorithms, with proofs, Lean sources and independent numerical checks. These are AI-assisted research notes published by the GitHub account owner. Codex assisted with the mathematical arguments, implementations, formalization and prior-work searches. The notes have not undergone peer review.
+Research on graph counting, approximation algorithms and signed binomial representations, with proofs, Lean sources and independent numerical checks. These are AI-assisted research notes published by the GitHub account owner. Codex assisted with the mathematical arguments, implementations, formalization and prior-work searches. The notes have not undergone peer review.
 
 ## Labelled graphs with a prescribed number of edges and odd triples
 
@@ -22,6 +22,10 @@ A separate program obtains the required coefficients by enumerating spanning-for
 
 Given a graph, select two dominating sets to minimize the sum of their sizes plus the size of their intersection. A deterministic rounding algorithm achieves ratio $H_{2(\Delta+1)}+1$ for maximum degree $\Delta$, where $H_j$ is a harmonic number. The leading logarithmic term is optimal under the usual P versus NP assumption. The proof credits the original twin construction for the hardness direction. Lean checks the local rounding costs, miss-probability product bound and final approximation inequality. The note gives the full derandomization proof. A reference implementation accepts a JSON graph and checks a fractional LP optimality certificate and returns both sets. [Original question](https://math.stackexchange.com/questions/4781908/is-there-an-algorithm-for-this-variant-of-the-dominating-set-problem) · [Proof and algorithm](dominating-pair/Proof.md) · [Lean](dominating-pair/Rounding.lean) · [Python](dominating-pair/approximate.py)
 
+## Signed Pascal representations of Fibonacci numbers
+
+Let $a(n)$ be the fewest signed entries in Pascal row $n$ that sum to the Fibonacci number $F_n$. On each parity separately, arbitrarily large rows require more entries than any given constant times any fixed power of the logarithm of the row number. The proof quantifies an earlier lower bound of @connoranderson using a choice of repunit length that depends on the split prime. The linear upper-bound conjecture is still open. [OEIS A399743](https://oeis.org/A399743) · [Earlier repunit bound](https://github.com/lefttosolve2/open-math-agents/pull/36770) · [Proof and attribution](fibonacci-cost/Proof.md) · [Lean](fibonacci-cost/HuberGrowth.lean)
+
 ## Reproduce the checks
 
 Use Lean 4.33.1 with the mathlib revision in `lake-manifest.json`, and Python 3.10 or later. From the repository root run
@@ -34,6 +38,8 @@ python graph-counting/four_profiles.py
 python tree-ripping/check_reduction.py
 python tree-ripping/high_coefficients.py --verify
 ```
+
+Run `python fibonacci-cost/check.py` for the independent A399743 build. It retrieves two pinned upstream inputs, verifies their Git hashes, then compiles and audits the new theorems.
 
 The dominating-set test additionally uses SymPy 1.14.0. Install it with `python -m pip install sympy==1.14.0` and run `python dominating-pair/verify.py` to compare against exact optima on all labelled graphs through five vertices.
 
