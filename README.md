@@ -2,6 +2,10 @@
 
 Research on lattice geometry, graph counting, approximation algorithms and signed binomial representations, with proofs, Lean sources and independent numerical checks. These are AI-assisted research notes published by the GitHub account owner. Codex assisted with the mathematical arguments, implementations, formalization and prior-work searches. The notes have not undergone peer review.
 
+## Bounded representations by three signed squares
+
+For the proposed last exception 6563 in Erdős problem 1148, a [three-prime criterion and a smoothed estimate](bounded-squares/README.md) give an explicit upper bound. The written proof for $n\ge10^{30}$ uses the external Dedekind-zeta theorem. The sharp threshold remains open.
+
 ## Minimum dimensions for cut families in tensor geometry
 
 Two simple block designs can have the same parameters and optimal score while requiring very different Euclidean dimensions. A 15-point example with minimum dimensions 2, 4 and 14 has a Lean proof. An [infinite family](tensor-cut-designs/Intermediate.md) gives arbitrarily many distinct minimum dimensions with the same design parameters. For every nonempty union of complete Johnson layers we determine the optimum and the **least Euclidean dimension** that attains it. The score and correlation formulas allow arbitrary real multipliers on squared lengths. With nonnegative weights, we classify exactly which minimum dimensions occur and prove that [three layers suffice](tensor-cut-designs/WeightedDimensions.md) to realize each one. [Designs and certificates](tensor-cut-designs/README.md) · [Mixed layers](tensor-cut-designs/MixedLayers.md)
