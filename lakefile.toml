@@ -1,6 +1,6 @@
 name = "math_research_notes"
 version = "0.1.0"
-defaultTargets = ["GraphCounting", "TreeRipping", "DominatingPair", "LatticeColoring", "SmoothPrimeIndices", "PierceBlockBounds", "SunPrimeSquares", "BaranyaiLabels", "TensorCutDesigns", "BoundedSquares", "BinaryProducts", "FibonomialRows"]
+defaultTargets = ["GraphCounting", "TreeRipping", "DominatingPair", "LatticeColoring", "SmoothPrimeIndices", "PierceBlockBounds", "SunPrimeSquares", "BaranyaiLabels", "TensorCutDesigns", "BoundedSquares", "BinaryProducts", "FibonomialRows", "AngularBudget"]
 
 [[require]]
 name = "mathlib"
@@ -94,3 +94,9 @@ roots = ["NioSeven", "NioSevenGrowth"]
 name = "FibonomialRows"
 srcDir = "fibonomial-rows"
 roots = ["FibInput", "FibArithmetic", "FibTransform", "FibObstruction", "FibAudit", "FibNormTransform", "FibBlocks", "FibContents", "FibResidues", "FibTriplePrime", "FibSplit", "FibModFour", "FibLocal", "FibEvenModel", "FibParity", "FibDegreeParity", "FibOddModel", "FibDegreeGap", "FibPrimeDegree", "FibPrimeFamilies", "FibGapAudit", "FibStrongDegree", "FibFullProfile", "FibStrongAudit"]
+
+[[lean_lib]]
+name = "AngularBudget"
+srcDir = "angular-budget"
+roots = ["AngularLaw", "WidthLimit", "AngularProbe", "AngularAudit"]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }

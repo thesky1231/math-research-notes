@@ -4,6 +4,10 @@ Research on lattice geometry, graph counting, approximation algorithms and signe
 
 For adaptations of Lean code from Left to Solve, see the [upstream license](attribution/open-math-agents/LICENSE) and [notice](attribution/open-math-agents/NOTICE). The source files identify the authors and adaptations.
 
+## Random rotations and intersections
+
+[Angular budget tests](angular-budget/README.md) show why directional widths alone cannot solve the scalar drift problem. A second Lean identity recovers the harmonic correction from the costs of comparison with translated disks. A written example separates the second-step behavior of two smooth profiles with identical first-step widths.
+
 ## Positive Fibonomial polynomials
 
 For every $m\ge 2$ the half-degree polynomial associated with the row of degree $2m$ has no integral root. The [Lean proof and short argument](fibonomial-rows/README.md) give one proof for all indices. A [second Lean theorem](fibonomial-rows/DyadicTriples.md) establishes irreducibility of the original rows for all degrees $6\cdot2^r$. The [factor-degree bounds](fibonomial-rows/DegreeGap.md) also give three criteria for prime half-degrees.

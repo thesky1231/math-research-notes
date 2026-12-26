@@ -1,0 +1,16 @@
+WidthLimit.wave_charge {V : (ℝ → ℝ) → ℝ} (hn : ∀ (f : ℝ → ℝ), 0 ≤ V f) (hd : WidthLimit.drift V) {m : ℕ} (hm : 2 ≤ m) :
+  1 ≤ V (WidthLimit.wave m)
+WidthLimit.no_width_price {V : (ℝ → ℝ) → ℝ} (h0 : (V fun x => 0) = 0) (hn : ∀ (f : ℝ → ℝ), 0 ≤ V f)
+  (hd : WidthLimit.drift V)
+  (hw : ∀ (f g : ℝ → ℝ), (∀ (x : ℝ), f x + f (x + Real.pi) = g x + g (x + Real.pi)) → V f = V g) : False
+AngularProbe.reconstruction {f a : ℝ → ℝ} {B : ℝ} (hf : Continuous f) (ha : Continuous a)
+  (ha0 : ∫ (x : ℝ), a x ∂OMA.S_mo_265431.angleLaw = 0) (h : ∀ (x : ℝ), |f x| + |a x| ≤ B) :
+  (∫ (t : ℝ) in -B..B, AngularProbe.price f (-a) t) - ∫ (t : ℝ) in -B..B, AngularProbe.price f a t =
+    2 * ∫ (x : ℝ), f x * a x ∂OMA.S_mo_265431.angleLaw
+AngularProbe.angular_coefficient {f : ℝ → ℝ} {B : ℝ} (hf : Continuous f) (hB : ∀ (x : ℝ), |f x| + 1 ≤ B) :
+  2 • ∫ (x : ℝ), f x • WidthLimit.angle x ∂OMA.S_mo_265431.angleLaw =
+    ↑(AngularProbe.signed f Real.cos B) + ↑(AngularProbe.signed f Real.sin B) * Complex.I
+'WidthLimit.wave_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WidthLimit.no_width_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularProbe.reconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularProbe.angular_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
