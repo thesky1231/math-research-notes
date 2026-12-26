@@ -1,0 +1,5 @@
+Verified all local polynomial identities from m=3 through 310
+Total number of binary radical factors checked: 977
+Indices excluded solely by the combined local degree tests for 11 <= m <= 5000
+m mod 3 = 0,1,2: [9, 539, 685] total 1233
+Multiples of three outside the dyadic family: []

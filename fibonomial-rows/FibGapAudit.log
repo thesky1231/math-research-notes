@@ -1,0 +1,30 @@
+FibRoot.Triples.Gap.oriented_profile {m r : ℕ} {f g : Polynomial ℤ} (hm : 10 < m) (h3 : ¬3 ∣ m)
+  (hfg : FibRoot.Q m = f * g) (hr : 2 ^ r ∣ FibRoot.Triples.evenCount m) : Profile m r f g ∨ Profile m r g f
+FibRoot.Triples.Gap.degree_gap {m : ℕ} {f g : Polynomial ℤ} (hm : 10 < m) (h3 : ¬3 ∣ m) (hfg : FibRoot.Q m = f * g)
+  (hf : 2 ≤ f.natDegree) (hg : 2 ≤ g.natDegree) : min f.natDegree g.natDegree ≤ FibRoot.Triples.evenCount m + 1
+FibRoot.Triples.Gap.shared_gap {m r : ℕ} {f g : Polynomial ℤ} (hm : 10 < m) (h3 : ¬3 ∣ m) (hfg : FibRoot.Q m = f * g)
+  (hf : 2 ≤ f.natDegree) (hg : 2 ≤ g.natDegree) (hr : 2 ^ r ∣ FibRoot.Triples.evenCount m)
+  (hz : Polynomial.eval 0 f % 2 = 0 ∧ Polynomial.eval 0 g % 2 = 0) :
+  min f.natDegree g.natDegree ≤ FibRoot.Triples.evenCount m - 2 ^ r
+FibRoot.Triples.Gap.forced_pair {m : ℕ} {f g : Polynomial ℤ} (hm : 10 < m) (h3 : ¬3 ∣ m) (hfg : FibRoot.Q m = f * g)
+  (hf : 2 ≤ f.natDegree) (hg : 2 ≤ g.natDegree) (hz : ¬(Polynomial.eval 0 f % 2 = 0 ∧ Polynomial.eval 0 g % 2 = 0)) :
+  f.natDegree = FibRoot.Triples.oddCount m - 1 ∧ g.natDegree = FibRoot.Triples.evenCount m + 1 ∨
+    g.natDegree = FibRoot.Triples.oddCount m - 1 ∧ f.natDegree = FibRoot.Triples.evenCount m + 1
+FibRoot.Triples.Gap.degree_restriction {m : ℕ} (hm : 10 < m) (hp : Nat.Prime m) {f g : Polynomial ℤ}
+  (hfg : FibRoot.Q m = f * g) : orderOf 5 ∣ f.natDegree ∨ orderOf 5 ∣ f.natDegree - 1
+FibRoot.Triples.Gap.prime_irreducible_rat {m : ℕ} (hm : 11 < m) (hp : Nat.Prime m) (ho : m - 1 ≤ 2 * orderOf 5) :
+  Irreducible (Polynomial.map (Int.castRingHom ℚ) (FibRoot.Q m))
+FibRoot.Triples.Gap.prime_minus {m r : ℕ} (hm : 11 < m) (hp : Nat.Prime m) (hr : m + 1 = 3 * 2 ^ r) :
+  Irreducible (FibRoot.Q m)
+FibRoot.Triples.Gap.prime_plus {m r : ℕ} (hm : 11 < m) (hp : Nat.Prime m) (hr : m = 3 * 2 ^ r + 1)
+  (h3 : 3 ∣ orderOf 5) : Irreducible (FibRoot.Q m)
+'FibRoot.Triples.Gap.mod_four_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibRoot.Triples.Gap.normalized_degree_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibRoot.Triples.Gap.oriented_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibRoot.Triples.Gap.degree_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibRoot.Triples.Gap.shared_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibRoot.Triples.Gap.forced_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibRoot.Triples.Gap.degree_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibRoot.Triples.Gap.prime_irreducible_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibRoot.Triples.Gap.prime_minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibRoot.Triples.Gap.prime_plus' depends on axioms: [propext, Classical.choice, Quot.sound]

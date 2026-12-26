@@ -17,6 +17,8 @@ A consequence is that $P_{2m}$ has no quadratic factor over $\mathbb Q$ for $m\g
 
 A [separate argument](DyadicTriples.md) rules out all nontrivial factors for the infinite family of degrees $6\cdot 2^r$, $r\ge0$. The [Lean theorem for the original row](FibRowTheorem.lean) is checked against the project definition of `fibPoly`. The [Left to Solve submission](https://github.com/lefttosolve2/open-math-agents/pull/379856) concerns the uniform integer-root theorem.
 
+A [factor-degree restriction](DegreeGap.md) gives three additional irreducibility criteria for rows of degree $2m$ with $m$ prime. One covers all primes $m>11$ for which the order of $5$ modulo $m$ is at least $(m-1)/2$. The [second Left to Solve submission](https://github.com/lefttosolve2/open-math-agents/pull/380081) reduces the higher-degree obstruction by separating common roots modulo two. Its contents predate these stronger degree estimates.
+
 ## 1. A recurrence
 
 Put $c(n,k)=0$ outside $0\le k\le n$. For even $n$ we have

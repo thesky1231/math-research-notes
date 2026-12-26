@@ -51,7 +51,7 @@ def assemble(checkout):
     split = split.split("theorem main :", 1)[0] + "\nend OMA.R_oeis_a010048_R2"
     discriminant = discriminant.split("theorem OMA.solution :", 1)[0]
     sections = [statement, split, criterion, discriminant]
-    text = "import Mathlib\nimport FibTriplePrime\n"
+    text = "import Mathlib\nimport FibTriplePrime\nimport FibPrimeFamilies\n"
     for name, part in zip(FILES, sections):
         text += block(name, part)
     text += block("FibRowTheorem", (HERE / "FibRowTheorem.lean").read_text(encoding="utf-8"))
@@ -65,7 +65,7 @@ def main():
     parser.add_argument("--oma", type=Path, help="Local Open Math Agents checkout at the pinned revision")
     args = parser.parse_args()
     text = assemble(args.oma)
-    subprocess.run(["lake", "build", "FibTriplePrime"], cwd=ROOT, check=True)
+    subprocess.run(["lake", "build", "FibTriplePrime", "FibPrimeFamilies"], cwd=ROOT, check=True)
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "FibRowCheck.lean"
         path.write_bytes(text.encode("utf-8"))
@@ -76,9 +76,11 @@ def main():
     output = result.stdout.decode("utf-8", errors="replace")
     print(output, end="")
     result.check_returncode()
-    expected = "'FibRoot.Triples.irreducible_row' depends on axioms: [propext, Classical.choice, Quot.sound]"
-    if expected not in output:
-        raise RuntimeError("Unexpected axiom report for the positive row")
+    for theorem in ("irreducible_row", "Gap.positive_row_high_order",
+                    "Gap.positive_row_minus", "Gap.positive_row_plus"):
+        expected = f"'FibRoot.Triples.{theorem}' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        if expected not in output:
+            raise RuntimeError(f"Unexpected axiom report for {theorem}")
 
 
 if __name__ == "__main__":

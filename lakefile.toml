@@ -93,4 +93,4 @@ roots = ["NioSeven", "NioSevenGrowth"]
 [[lean_lib]]
 name = "FibonomialRows"
 srcDir = "fibonomial-rows"
-roots = ["FibInput", "FibArithmetic", "FibTransform", "FibObstruction", "FibAudit", "FibNormTransform", "FibBlocks", "FibContents", "FibResidues", "FibTriplePrime"]
+roots = ["FibInput", "FibArithmetic", "FibTransform", "FibObstruction", "FibAudit", "FibNormTransform", "FibBlocks", "FibContents", "FibResidues", "FibTriplePrime", "FibSplit", "FibModFour", "FibLocal", "FibEvenModel", "FibParity", "FibDegreeParity", "FibOddModel", "FibDegreeGap", "FibPrimeDegree", "FibPrimeFamilies", "FibGapAudit", "FibStrongDegree", "FibFullProfile", "FibStrongAudit"]
