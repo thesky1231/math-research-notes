@@ -1,0 +1,5 @@
+FibRoot.Triples.irreducible_row (r : ℕ) : Irreducible (fibPoly (6 * 2 ^ r))
+'FibNorm.irreducible_iff_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibRoot.Triples.irreducible_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibRoot.Triples.irreducible_Q_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibRoot.Triples.irreducible_row' depends on axioms: [propext, Classical.choice, Quot.sound]

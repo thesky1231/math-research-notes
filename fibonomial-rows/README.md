@@ -15,7 +15,7 @@ This proves the full integer-root assertion in the [integral-factor reduction](h
 
 A consequence is that $P_{2m}$ has no quadratic factor over $\mathbb Q$ for $m\ge2$. Indeed a monic quadratic factor would have integer coefficients and constant term $\pm1$ by Gauss's lemma. Constant term $-1$ gives a positive real root, impossible because all coefficients of $P_{2m}$ are positive. Constant term $1$ gives a root of $Q_m$ at the integer trace. Ralf Stephan's full irreducibility conjecture on A010048 still requires ruling out higher-degree factorizations.
 
-A [separate argument](DyadicTriples.md) rules out all nontrivial factors for the infinite family of degrees $6\cdot 2^r$, $r\ge0$. Its additional steps currently have a written proof only. The [Left to Solve submission](https://github.com/lefttosolve2/open-math-agents/pull/379856) concerns the uniform integer-root theorem.
+A [separate argument](DyadicTriples.md) rules out all nontrivial factors for the infinite family of degrees $6\cdot 2^r$, $r\ge0$. The [Lean theorem for the original row](FibRowTheorem.lean) is checked against the project definition of `fibPoly`. The [Left to Solve submission](https://github.com/lefttosolve2/open-math-agents/pull/379856) concerns the uniform integer-root theorem.
 
 ## 1. A recurrence
 
@@ -79,4 +79,4 @@ Now $5F_j^2=-4(-1)^j=(2r^{j+1})^2$ in $\mathbb F_p$. The right side is nonzero. 
 
 The formal statement is [FibRoot.no_integer_root](FibObstruction.lean). The earlier modules are [FibInput](FibInput.lean), [FibArithmetic](FibArithmetic.lean) and [FibTransform](FibTransform.lean). The first module credits the earlier [Left to Solve reduction](https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/oeis-a010048.R2.H3.R1.lean) for the elementary Fibonomial identities. [FibAudit.lean](FibAudit.lean) instantiates the theorem with the explicit Dickson sum and prints the axioms of the main lemmas. The [audit output](FibAudit.log) lists only the standard three axioms.
 
-From the repository root, run `lake build FibonomialRows` to compile the five modules including the audit. The proof uses Lean 4.33.1 with Mathlib. It applies (1) inside a quadratic algebra over the integers, then proves the vanishing criterion directly in prime fields. OpenAI Codex assisted with this research for @thesky1231.
+From the repository root, run `lake build FibonomialRows` to compile the integer-root argument, the audit and the proof of irreducibility for the half-degree polynomial. To check the final step back to the original row, run `python fibonomial-rows/recheck_row.py`. The [instructions and proof](DyadicTriples.md) explain the four pinned upstream sources. The proof uses Lean 4.33.1 with Mathlib. It applies (1) inside a quadratic algebra over the integers, then proves the vanishing criterion directly in prime fields. OpenAI Codex assisted with this research for @thesky1231.

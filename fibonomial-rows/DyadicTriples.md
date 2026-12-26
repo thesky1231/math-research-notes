@@ -114,4 +114,26 @@ One of the two monic factors $F,G$ must therefore be odd at both $1$ and $16$. B
 
 The [reciprocal criterion](https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/oeis-a010048.R2.H3.R1.lean) and [the proof of FibNorm.irreducible_iff_half](https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/oeis-a010048.R2.H3.R1.H2.lean), both by @follperson with OpenAI Codex, give $P_{2m}$ irreducible if and only if $Q_m$ is irreducible for every $m>0$. For completeness, the implication used here also follows directly. If $\theta$ is a root of the irreducible $Q_m$, the norm of $\theta^2-4$ equals $Q_m(2)Q_m(-2)$. This product is $R(1)$ modulo $5$ because $2^2\equiv-1\pmod5$, so it is a nonsquare. Hence $X^2-\theta X+1$ is irreducible over $\mathbb Q(\theta)$. A root generates an extension of degree $2m$ over $\mathbb Q$ and is a root of $P_{2m}$ by the reciprocal identity.
 
-This proves the theorem. The argument does not settle all even row degrees. OpenAI Codex assisted with this research for @thesky1231.
+This proves the theorem. Other even row degrees remain outside the scope of the result. OpenAI Codex assisted with this research for @thesky1231.
+
+## Lean verification
+
+The final theorem uses the original definition of the row polynomial.
+
+```lean
+theorem FibRoot.Triples.irreducible_row (r : ℕ) :
+    Irreducible (fibPoly (6 * 2^r))
+```
+
+* [FibNormTransform](FibNormTransform.lean) proves multiplicativity of the norm and the sum-of-squares identity.
+* [FibBlocks](FibBlocks.lean) computes the two scaled reductions. [FibContents](FibContents.lean) rules out a shared residue class.
+* [FibResidues](FibResidues.lean) uses the mod-five obstruction to put the two classes together. [FibTriplePrime](FibTriplePrime.lean) proves irreducibility of the half-degree polynomial over both the integers and the rationals.
+* [FibRowTheorem](FibRowTheorem.lean) applies @follperson's independently proved reciprocal criterion and identifies the rational half-polynomial. The [kernel report](FibRowTheorem.log) lists the three standard axioms for the criterion, the two half-degree theorems and the final statement.
+
+With this repository's pinned Lean toolchain and Mathlib cache, run the following from the repository root.
+
+```sh
+python fibonomial-rows/recheck_row.py
+```
+
+The [checker](recheck_row.py) uses four files from [a pinned Left to Solve commit](https://github.com/lefttosolve2/open-math-agents/tree/578313ee4ff3d27d4bc5b0a285e03e52a904bd66) and verifies their SHA-256 digests. To use a local checkout with those files, add `--oma /path/to/open-math-agents`. This local option was used for the recorded recheck. The upstream files contain the original definitions, two reductions and the discriminant proof. The script drops the unfinished general conjecture and the unused implication targeting it, then compiles the necessary declarations together with the family theorem. It rejects an unexpected axiom report. The original modules were also checked by importing the upstream proof as `FibNormSource`.
