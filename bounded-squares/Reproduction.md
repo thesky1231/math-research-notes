@@ -56,7 +56,7 @@ The simplest replay uses the supplied record files and the second implementation
 python -B replay_rows.py records/first4.jsonl records/start64.jsonl records/middle256.jsonl --gpu NVIDIA
 ```
 
-The output must reach 256000000 with 155771 matches and position digest `4b22ae473063fb2d13a0ff37381cee4b51d921e0b7ec7b8d3a0cca2c695440c5`. The program raises an exception at the first discrepancy. It compares all sorted survivor lists with the certificate and directly checks every residual representation.
+The [recorded replay](audit/replay.txt) reached the upper endpoint. The output must reach 256000000 with 155771 matches and position digest `4b22ae473063fb2d13a0ff37381cee4b51d921e0b7ec7b8d3a0cca2c695440c5`. The program raises an exception at the first discrepancy. It compares all sorted survivor lists with the certificate and directly checks every residual representation.
 
 A fresh first traversal starts with three unused output paths. Existing paths resume completed batches after checking the settings and boundaries.
 
@@ -68,6 +68,21 @@ python -I verify_logs.py rerun4.jsonl rerun64.jsonl rerun256.jsonl
 python -B replay_rows.py rerun4.jsonl rerun64.jsonl rerun256.jsonl --gpu NVIDIA
 ```
 
-## 4. Scope
+## 4. Modular proof in Lean
+
+From the repository root, use the pinned Lean 4.33.1 and Mathlib version, then run
+
+```sh
+lake build BoundedSquares
+lake env lean bounded-squares/AuditWindows.lean
+```
+
+[TwoSidedWindow.lean](TwoSidedWindow.lean) treats the two modular windows in the upper proof, including the open forbidden interval and the integer cutoffs for each histogram. [WindowScore.lean](WindowScore.lean) verifies the comparison of the sum over a qualifying subset with the maximum weighted histogram score. [The audited statements](audit/lean-windows.txt) make the hypotheses explicit.
+
+## 5. Manuscript
+
+The [TeX source](paper/last-exception.tex) includes [one typeset verification record](paper/verification-strip.pdf) generated from the audit results. Compile from inside the paper directory with XeLaTeX twice, or run `tectonic last-exception.tex`. The supplied graphic suffices for compilation. To regenerate the graphic from the logs, use `python record.py ..` there with ReportLab and Matplotlib installed.
+
+## 6. Scope
 
 All checks above supplement the written proofs. They do not verify the external theorem about Dedekind zeta functions, prove the explicit formula, or constitute a full Lean formalization. An earlier [Lean contribution](https://github.com/lefttosolve2/open-math-agents/pull/379180) proves a different three-prime criterion. It is independent of the final two-modulus argument.

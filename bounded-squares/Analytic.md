@@ -40,7 +40,7 @@ s<Q<2s &\Longrightarrow \min(u,p/2-u)\le\lfloor p-s/q\rfloor .
 \end{array} \tag{2}
 $$
 
-For the first line use (1) with $w_1=qu$ and $w_2=p|b p^{-1}|_q$ for any root $b$ modulo $q$. Each signed sum is a root by the Chinese remainder theorem. In particular $qu\le s-Q$.
+For the first line use (1) with $w_1=qu$ and $w_2=p|b p^{-1}|_q$ for any root $b$ modulo $q$. For $q=1$ take the second summand to be zero. Each signed sum is a root by the Chinese remainder theorem. In particular $qu\le s-Q$.
 
 For the second line write $(Q-s)/q=t+f$, with $t$ a nonnegative integer and $0\le f<1$. Fix a centered root $b_0$ modulo $q$. Here $q<2s/p<s$, and (1) gives $|b_0|\le (1-f)q$ when $f>0$. The same bound is automatic for $f=0$. Lift $b_0$ to the two centered roots $b_0+iq$ and $b_0+jq$ modulo $Q$ whose residues modulo $p$ are $a$ and $-a$. The second fact gives $|b_0+iq|,|b_0+jq|<(t+f)q$, so $|i|,|j|\le t$. Since $i-j\equiv 2a q^{-1}\pmod p$, we get $\min(2u,p-2u)\le 2t$ as claimed.
 
@@ -379,5 +379,7 @@ The [recorded output](audit/prime_windows.txt) lists all nine bands, covering 13
 The C sieve marks odd composites through $9\,000\,000$ and relabels all higher powers of odd primes. This covers the enlarged window since $9T/7<9\,000\,000$. The program finds $603\,003$ odd prime powers and checks a storage cap of one million. Every integer weight is at most $1024$. For a given root each power contributes at most once per side, so histogram and total entries are at most $2\cdot10^6\cdot1024<2^{32}$. Both histogram indices are at most $1249$ and entries are reset during the suffix sums.
 
 The products in the weight formula fit in 64 bits because $A\le19\cdot15\cdot10^9$, $B\le50000$ and $C\le50000\cdot9\cdot10^6$. The integer square root search uses upper endpoint $10000$. The scaled logarithm argument $u$ is at most $33334$ in units of $10^{-5}$. Its cube and all intermediate products fit in 64 bits. The scaled product $2\cdot1\,600\,000\cdot(2\cdot10^6\cdot1024)$ in (15) is below $7\cdot10^{15}$, and the remaining scaled terms also fit in 64 bits.
+
+The [formal CRT argument](TwoSidedWindow.lean) includes the modular window restriction (2), the exclusion (3) and the integer cutoffs of Section 7. Their [axiom audit](audit/lean-windows.txt) uses only standard Lean axioms.
 
 This proves the stated cutoff using the cited critical-line input. The integer checks verify the indicated computations. They do not formally verify the paper argument or address smaller $n$.

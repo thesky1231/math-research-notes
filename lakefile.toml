@@ -1,6 +1,6 @@
 name = "math_research_notes"
 version = "0.1.0"
-defaultTargets = ["GraphCounting", "TreeRipping", "DominatingPair", "LatticeColoring", "SmoothPrimeIndices", "PierceBlockBounds", "SunPrimeSquares", "BaranyaiLabels", "TensorCutDesigns"]
+defaultTargets = ["GraphCounting", "TreeRipping", "DominatingPair", "LatticeColoring", "SmoothPrimeIndices", "PierceBlockBounds", "SunPrimeSquares", "BaranyaiLabels", "TensorCutDesigns", "BoundedSquares"]
 
 [[require]]
 name = "mathlib"
@@ -78,3 +78,9 @@ roots = [
   "SparseDesigns", "DesignData", "Core15", "Designs15", "Dimensions15",
   "IntermediateDesigns", "Intermediate15"
 ]
+
+[[lean_lib]]
+name = "BoundedSquares"
+srcDir = "bounded-squares"
+roots = ["TwoSidedWindow", "WindowScore"]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }

@@ -1,0 +1,35 @@
+structure SignedSquares.Exception (n s : ℤ) : Prop
+number of parameters: 2
+fields:
+  SignedSquares.Exception.nonneg : 0 ≤ s
+  SignedSquares.Exception.lower : s ^ 2 ≤ n
+  SignedSquares.Exception.upper : n ≤ s ^ 2 + 2 * s
+  SignedSquares.Exception.missing : ¬Represented n
+constructor:
+  SignedSquares.Exception.mk {n s : ℤ} (nonneg : 0 ≤ s) (lower : s ^ 2 ≤ n) (upper : n ≤ s ^ 2 + 2 * s)
+    (missing : ¬Represented n) : Exception n s
+SignedSquares.Exception.two_sided_window {n s p q : ℤ} (e : Exception n s) {u : ℤ} (hp : 3 ≤ p) (hq : 0 < q)
+  (hop : p % 2 = 1) (hoq : q % 2 = 1) (hc : IsCoprime p q) (hu : 0 < u) (hu' : 2 * u < p) (ha : p ∣ n - (q * u) ^ 2)
+  (hb : ∃ b, q ∣ n - b ^ 2) :
+  (s < 2 * (p * q) → p * q ≤ s → u ≤ s / q - p) ∧
+    (s < p * q → p * q < 2 * s → min (2 * u) (p - 2 * u) ≤ 2 * ((p * q - s) / q))
+SignedSquares.represented_of_open_window {n s p q : ℤ} (hs : 0 ≤ s) (lo : s ^ 2 ≤ n) (hi : n ≤ s ^ 2 + 2 * s)
+  (hp : 3 ≤ p) (hq : 0 < q) (hop : p % 2 = 1) (hoq : q % 2 = 1) (hc : IsCoprime p q) (hn : ¬p ∣ n)
+  (ha : ∃ a, p ∣ n - a ^ 2) (hb : ∃ b, q ∣ n - b ^ 2) (h₁ : s < (p + 1) * q) (h₂ : (p - 1) * q < s) : Represented n
+SignedSquares.Exception.histogram_cutoff {n s p q : ℤ} (e : Exception n s) {u S U : ℤ} (hp : 3 ≤ p) (hq : 0 < q)
+  (hop : p % 2 = 1) (hoq : q % 2 = 1) (hc : IsCoprime p q) (hu : 0 < u) (hu' : 2 * u < p) (ha : p ∣ n - (q * u) ^ 2)
+  (hb : ∃ b, q ∣ n - b ^ 2) (hS : S ≤ s) (hU : s < U) (lo : U ≤ 2 * (p * q)) (hi : p * q < 2 * S) :
+  u ≤ U / q - p ∨ min u ((p + 1) / 2 - u) ≤ p - (S + q - 1) / q
+SignedSquares.Exception.weighted_histogram_bound {n s p S U : ℤ} (e : Exception n s) (hp : 3 ≤ p) (hop : p % 2 = 1)
+  (hn : ¬p ∣ n) (ha : ∃ b, p ∣ n - b ^ 2) (hS : S ≤ s) (hU : s < U) (actual tested : Finset ℤ) (w : ℤ → ℕ)
+  (sub : actual ⊆ tested)
+  (ok : ∀ q ∈ actual, 0 < q ∧ q % 2 = 1 ∧ IsCoprime p q ∧ U ≤ 2 * (p * q) ∧ p * q < 2 * S ∧ ∃ b, q ∣ n - b ^ 2) :
+  ∑ q ∈ actual, w q ≤ maxScore S U p tested w
+'SignedSquares.Exception.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedSquares.Exception.even_displacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedSquares.Exception.large_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedSquares.Exception.signed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedSquares.Exception.two_sided_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedSquares.represented_of_open_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedSquares.Exception.histogram_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedSquares.Exception.weighted_histogram_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
