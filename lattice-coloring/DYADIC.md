@@ -52,8 +52,9 @@ the lower limits of the proportions as $R\to\infty$ are at least
 $3/5,\ 11/20,\ 2/5$, respectively. The bounds are uniform in the
 center. Distinct vectors of equal norm are counted separately.
 The [finite box theorem](LatticeColoring/DyadicBoxes.lean) gives an
-explicit error term. It leaves open the corresponding question about
-relative density among distinct represented lengths.
+explicit error term. The [separate analytic proof](COUNTING.md) addresses relative lower
+density among distinct represented lengths. That argument is not part
+of the Lean verification.
 
 ## 1. Passing to a smaller lattice
 

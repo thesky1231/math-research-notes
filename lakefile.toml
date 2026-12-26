@@ -1,6 +1,6 @@
 name = "math_research_notes"
 version = "0.1.0"
-defaultTargets = ["GraphCounting", "TreeRipping", "DominatingPair", "LatticeColoring", "SmoothPrimeIndices", "PierceBlockBounds"]
+defaultTargets = ["GraphCounting", "TreeRipping", "DominatingPair", "LatticeColoring", "SmoothPrimeIndices", "PierceBlockBounds", "SunPrimeSquares", "BaranyaiLabels"]
 
 [[require]]
 name = "mathlib"
@@ -46,6 +46,7 @@ roots = [
   "LatticeColoring.DyadicCycle",
   "LatticeColoring.DyadicBoxes",
   "LatticeColoring.RamseyBounds",
+  "LatticeColoring.WeightedCounting",
 ]
 
 [[lean_lib]]
@@ -55,3 +56,14 @@ srcDir = "prime-factor-indices"
 [[lean_lib]]
 name = "PierceBlockBounds"
 srcDir = "pierce"
+
+[[lean_lib]]
+name = "SunPrimeSquares"
+srcDir = "sun-prime-squares"
+roots = ["A232898"]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
+
+[[lean_lib]]
+name = "BaranyaiLabels"
+srcDir = "baranyai-labels"
+roots = ["MO390539Research"]

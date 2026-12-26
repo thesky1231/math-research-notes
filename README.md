@@ -2,6 +2,14 @@
 
 Research on lattice geometry, graph counting, approximation algorithms and signed binomial representations, with proofs, Lean sources and independent numerical checks. These are AI-assisted research notes published by the GitHub account owner. Codex assisted with the mathematical arguments, implementations, formalization and prior-work searches. The notes have not undergone peer review.
 
+## Sun's central binomial residue problem
+
+For every prime $p$ the number of residue classes modulo $p^2$ missed by $\binom{2k}{k}+k$ within Sun's range has fourth power at most $21000p^7$. The relative proportion missed therefore tends to zero. The Lean file also gives three sufficient conditions for full coverage. [Results, proofs and finite experiments](sun-prime-squares/README.md)
+
+## Modular colorings of uniform hypergraphs
+
+A finite obstruction on a single star excludes all integer-coefficient polynomial labels in Watro's simultaneous coloring question. For triples a quantitative obstruction still applies after discarding the edges meeting any fixed finite set of vertices. [Results and Lean proofs](baranyai-labels/README.md)
+
 ## Consecutive primes with equal largest factors after subtracting one
 
 The adjacent primes 621605225034194501 and 621605225034194899 both have 199 as the largest prime factor of their predecessors. This gives an additional member of OEIS A105403 at index **15561657106282779**. Lean certifies the pair and proves the sequence contains at least six distinct indices, incorporating four terms from OEIS and a pair found earlier by @TerryFYL. [Proof, computations and attribution](prime-factor-indices/README.md)

@@ -1,0 +1,16 @@
+Parts of A232898.lean are adapted from Left to Solve
+https://lefttosolve.com
+Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+
+The reused Lean code is distributed under the Apache License, Version 2.0.
+The source files are credited to @ordinarybob and @Cameron-Lyons. The
+declarations have been selected and placed in standalone namespaces.
+Individual source links appear in A232898.lean.
+
+https://github.com/lefttosolve2/open-math-agents/blob/24a5c8398ec378c52423a3eb2243d25c89de8d66/reductions/oeis-a232898.R1.H1.R1.lean
+https://github.com/lefttosolve2/open-math-agents/blob/24a5c8398ec378c52423a3eb2243d25c89de8d66/reductions/oeis-a232898.R1.H1.R1.H2.R1.lean
+
+The mathematical question was posed by Zhi-Wei Sun.
+https://oeis.org/A232898
+OEIS Foundation, Inc. The OEIS entry is licensed under CC BY-SA 4.0.
+The accompanying notes give a separate exposition of results on that question.

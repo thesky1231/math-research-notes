@@ -1,0 +1,46 @@
+def SquareResidues.omitted : ℕ → Finset ℕ :=
+fun n => {r ∈ Finset.range n | ¬∃ k, 1 ≤ k ∧ 2 * k ≤ n ^ 2 + 6 ∧ (k.centralBinom + k) % n = r}
+def SquareResidues.Hit : ℕ → ℕ → ℕ → Prop :=
+fun p x y => ∃ k, 1 ≤ k ∧ 2 * k ≤ (p ^ 2) ^ 2 + 6 ∧ (k.centralBinom + k) % p ^ 2 = x + p * y
+SquareResidues.prime_square_row {p : ℕ} [Fact (Nat.Prime p)] {x : ℕ} (hx : x < p) {R : ℝ} (hR : 0 ≤ R)
+  (hpow : 5 * ↑p ^ 3 ≤ R ^ 4) : ↑(missing p x).card ≤ 16 * (R + 6)
+SquareResidues.prime_square_bound {p : ℕ} (hp : Nat.Prime p) : (omitted (p ^ 2)).card ^ 4 ≤ 21000 * p ^ 7
+SquareResidues.prime_square_density :
+  Filter.Tendsto (fun p => ↑(omitted (p ^ 2)).card / ↑p ^ 2) (Filter.atTop ⊓ Filter.principal {p | Nat.Prime p})
+    (nhds 0)
+'SquareResidues.kloosterman_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareResidues.avoid_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareResidues.ratio_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareResidues.adjacent_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareResidues.prime_square_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareResidues.prime_square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareResidues.prime_square_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareSigns.shifted_square {p : ℕ} [Fact (Nat.Prime p)] {y : ℕ} (hp : 43 ≤ p) (hy : 2 * y < p) {C : ZMod p}
+  (hc : C ≠ 0) : ∃ d, 2 * d < p ∧ d ≠ y ∧ (quadraticChar (ZMod p)) ((↑d - ↑y) * (↑d.centralBinom * C)) = 1
+SquareSigns.shifted_ratio_square {p : ℕ} [Fact (Nat.Prime p)] {y : ℕ} (hp : 43 ≤ p) (hy : 2 * y < p) {C : ZMod p}
+  (hc : C ≠ 0) : ∃ d, 2 * d < p ∧ d ≠ y ∧ IsSquare ((↑d - ↑y) / (↑d.centralBinom * C))
+def SquareSigns.SquareQuotients : (p : ℕ) → [Fact (Nat.Prime p)] → Prop :=
+fun p [Fact (Nat.Prime p)] =>
+  ∀ (z : ZMod p), z ≠ 0 → IsSquare z → ∃ b j, 2 * b + 1 < p ∧ 2 * j + 1 < p ∧ W p b = z * W p j
+SquareSigns.prime_square_of_square_quotients {p : ℕ} [Fact (Nat.Prime p)] (hp : 43 ≤ p) (cover : SquareQuotients p)
+  (r : ℕ) (hr : r < p ^ 2) : ∃ k, 1 ≤ k ∧ 2 * k ≤ (p ^ 2) ^ 2 + 6 ∧ (k.centralBinom + k) % p ^ 2 = r
+SquareSigns.prime_square_of_order {p : ℕ} [Fact (Nat.Prime p)] (hp : 43 ≤ p) (ord : orderOf 16 = p / 2) (r : ℕ)
+  (hr : r < p ^ 2) : ∃ k, 1 ≤ k ∧ 2 * k ≤ (p ^ 2) ^ 2 + 6 ∧ (k.centralBinom + k) % p ^ 2 = r
+'SquareSigns.quad_parity_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareSigns.off_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareSigns.central_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareSigns.shifted_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareSigns.shifted_ratio_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareSigns.prime_square_of_square_quotients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareSigns.W_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareSigns.reflected_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareSigns.prime_square_of_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareSigns.candidate_count {p : ℕ} [Fact (Nat.Prime p)] {C : ZMod p} (hp : 43 ≤ p) (hC : C ≠ 0) {y : ℕ}
+  (hy : 2 * y < p) (T : Finset (ZMod p)) (cover : ∀ (i : ℕ), 2 * i < p → i ≠ y → candidate C y i ∈ T) :
+  p ≤ 4 * T.card ^ 2 + 5
+SquareSigns.prime_square_of_small_complement {p : ℕ} [Fact (Nat.Prime p)] (hp : 43 ≤ p) (T : Finset (ZMod p))
+  (small : 4 * T.card ^ 2 + 5 < p)
+  (cover : ∀ (z : ZMod p), z ≠ 0 → z ∉ T → ∃ b j, 2 * b + 1 < p ∧ 2 * j + 1 < p ∧ W p b = z * W p j) (r : ℕ)
+  (hr : r < p ^ 2) : ∃ k, 1 ≤ k ∧ 2 * k ≤ (p ^ 2) ^ 2 + 6 ∧ (k.centralBinom + k) % p ^ 2 = r
+'SquareSigns.candidate_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareSigns.prime_square_of_small_complement' depends on axioms: [propext, Classical.choice, Quot.sound]

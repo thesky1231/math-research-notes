@@ -8,6 +8,8 @@ A squared distance `a²+b²` is odd exactly when the displacement changes checke
 
 Among squared lengths that reach bin 3 or higher, the exact power of two dividing the length determines membership in bins 3, 4 and 5. Each of those bins meets every interval $(N,N+68\lceil N^{1/4}\rceil+200]$ for integer $N\ge 0$. Translated lattice windows give vector-density estimates. For arbitrary positive bin numbers a multicolor Ramsey argument gives a bound on the next occurrence. All of these results use the same triangle convention. [Dyadic layers, gaps and counts](DYADIC.md) · [Every bin occurs infinitely often](RAMSEY.md)
 
+A [separate analytic draft](COUNTING.md) gives order-of-magnitude bounds for the number of **distinct** squared lengths in each of bins 3, 4 and 5, including intervals of width at least $64\sqrt Y$ starting at $Y$. The finite moment inequality has a Lean proof. The analytic sieve and its application to short intervals are paper arguments. [Direct enumeration and interval checks](check_layers.py) can be run with `python lattice-coloring/check_layers.py`, or with `--fast --limit 100000` using NumPy and Numba.
+
 ## Why a first even length cannot enter bin 3
 
 Suppose that $n$ is the first positive even squared length in bin 3. Every smaller odd lattice length must have been accepted by bin 1, 2, or 3. To see this, if bin 3 blocked such a length, the three sides would all have odd squared length. Three points on a checkerboard cannot be pairwise of opposite colors.
