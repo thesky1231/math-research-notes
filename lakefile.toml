@@ -25,7 +25,28 @@ roots = ["Rounding"]
 [[lean_lib]]
 name = "LatticeColoring"
 srcDir = "lattice-coloring"
-roots = ["LatticeColoring.Definitions", "LatticeColoring.Existence", "LatticeColoring.Finite", "LatticeColoring.Checkerboard", "LatticeColoring.BinGeometry", "LatticeColoring.BinFrame", "LatticeColoring.BinPatterns", "LatticeColoring.ThirdBin", "LatticeColoring.OddBins"]
+roots = [
+  "LatticeColoring.Definitions",
+  "LatticeColoring.Existence",
+  "LatticeColoring.Finite",
+  "LatticeColoring.Checkerboard",
+  "LatticeColoring.BinGeometry",
+  "LatticeColoring.BinFrame",
+  "LatticeColoring.BinPatterns",
+  "LatticeColoring.ThirdBin",
+  "LatticeColoring.OddBins",
+  "LatticeColoring.DyadicScale",
+  "LatticeColoring.DyadicSeeds",
+  "LatticeColoring.DyadicPatch",
+  "LatticeColoring.DyadicBins",
+  "LatticeColoring.DyadicLines",
+  "LatticeColoring.DyadicBoundary",
+  "LatticeColoring.DyadicGaps",
+  "LatticeColoring.DyadicWindows",
+  "LatticeColoring.DyadicCycle",
+  "LatticeColoring.DyadicBoxes",
+  "LatticeColoring.RamseyBounds",
+]
 
 [[lean_lib]]
 name = "SmoothPrimeIndices"

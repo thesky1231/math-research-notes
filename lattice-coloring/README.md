@@ -4,6 +4,10 @@ Gordon Hamilton asked whether every lattice edge whose squared length enters the
 
 A squared distance `a²+b²` is odd exactly when the displacement changes checkerboard color. For example, squared length 13 enters bin 3, and a displacement (3, 2) changes color. We construct the whole sequence by assigning each positive lattice length to its least admissible bin. Such a bin always exists because only finitely many smaller lengths have been assigned. This determines the sequence uniquely at every positive index. As a consequence, every odd lattice length enters one of the first three bins, and all lengths in bins numbered four and higher are even. [Lean corollaries](LatticeColoring/OddBins.lean)
 
+## Further results
+
+Among squared lengths that reach bin 3 or higher, the exact power of two dividing the length determines membership in bins 3, 4 and 5. Each of those bins meets every interval $(N,N+68\lceil N^{1/4}\rceil+200]$ for integer $N\ge 0$. Translated lattice windows give vector-density estimates. For arbitrary positive bin numbers a multicolor Ramsey argument gives a bound on the next occurrence. All of these results use the same triangle convention. [Dyadic layers, gaps and counts](DYADIC.md) · [Every bin occurs infinitely often](RAMSEY.md)
+
 ## Why a first even length cannot enter bin 3
 
 Suppose that $n$ is the first positive even squared length in bin 3. Every smaller odd lattice length must have been accepted by bin 1, 2, or 3. To see this, if bin 3 blocked such a length, the three sides would all have odd squared length. Three points on a checkerboard cannot be pairwise of opposite colors.
