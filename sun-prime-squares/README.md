@@ -2,6 +2,8 @@
 
 **For a relative-density-one set of primes, every class modulo $p^2$ occurs.** The [order and density argument](order-density.md) gives at most $O(X\log\log X/\log^2 X)$ exceptional primes up to $X$. It uses external Weil and prime-order results, including the recent Dedekind-zeta theorem. The [Lean implication](order-verification.md) keeps a character-sum estimate and an order-distribution statement as explicit hypotheses. The proof permits exceptional primes.
 
+The [composite-modulus consequence](composites.md) uses earlier proofs by other contributors. Among all composite moduli up to $X$, at most $O(\sqrt X\log\log X/\log^2 X)$ can fail. The same density-one set of primes works for every exponent $e\ge2$.
+
 How many classes modulo $p^2$ can fail to occur as $\binom{2k}{k}+k$ in the interval $1\le k$, $2k\le p^4+6$? Write $M(p^2)$ for this number. For every prime $p$ the Lean proof gives
 
 $$

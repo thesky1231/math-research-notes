@@ -1,0 +1,12 @@
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Compiling statements/oeis-a232898.lean 1a5780e288879fc80d13b3a5a898381d0ba34c2e
+Compiling reductions/oeis-a232898.R1.lean 1a32ecbeff0fce68ac4b266d67df179fbc764961
+Compiling reductions/oeis-a232898.R1.H1.R1.lean 17ce14e966b91de32a2e48a77185973c45d3f9c2
+Compiling proofs/oeis-a232898.R1.H2.lean cbe53999fbda08d68f454ac6d8626571cd5b9192
+Compiling proofs/oeis-a232898.R1.H1.R1.H3.lean a1fb190cb0ed2777d1af3ff75b558fb0f58b4525
+Compiling reductions/oeis-a232898.R1.H1.R1.H2.R1.lean 59c8b17e950725f9b6c1eab4c9f25ddeb786c3b1
+'SunComposites.composite_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunComposites.composite_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunComposites.count_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunComposites.composite_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunComposites.all_powers_density' depends on axioms: [propext, Classical.choice, Quot.sound]

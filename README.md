@@ -8,7 +8,7 @@ Two simple block designs can have the same parameters and optimal score while re
 
 ## Sun's central binomial residue problem
 
-For a relative-density-one set of primes, **every** residue is attained modulo $p^2$. The [written density proof](sun-prime-squares/order-density.md) uses external theorems. The [Lean verification](sun-prime-squares/order-verification.md) retains two explicit analytic inputs.
+For a relative-density-one set of primes, **every** residue is attained modulo $p^2$. The [written density proof](sun-prime-squares/order-density.md) uses external theorems. The [Lean verification](sun-prime-squares/order-verification.md) retains two explicit analytic inputs. Coupled with existing Left to Solve proofs, the result bounds [exceptional composite moduli](sun-prime-squares/composites.md) up to $X$ by $O(\sqrt X\log\log X/\log^2 X)$.
 
 For every prime $p$ the number of residue classes modulo $p^2$ missed by $\binom{2k}{k}+k$ within Sun's range is at most $19p^{19/12}$. The relative proportion missed therefore tends to zero. The Lean file also gives three sufficient conditions for full coverage. A [further asymptotic argument](sun-prime-squares/quotient-estimate.md) sharpens the exponent from $19/12$ to $25/18$ up to logarithmic factors. This last argument is only partially formalized. [Results, proofs and finite experiments](sun-prime-squares/README.md)
 
