@@ -1,0 +1,6 @@
+FibRoot.no_integer_root (m : ℕ) (hm : 2 ≤ m) (a : ℤ) : eval a (Q m) ≠ 0
+'FibRoot.two_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibRoot.Q_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibRoot.lucas_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibRoot.prime_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibRoot.no_integer_root' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -2,6 +2,16 @@
 
 Research on lattice geometry, graph counting, approximation algorithms and signed binomial representations, with proofs, Lean sources and independent numerical checks. These are AI-assisted research notes published by the GitHub account owner. Codex assisted with the mathematical arguments, implementations, formalization and prior-work searches. The notes have not undergone peer review.
 
+For adaptations of Lean code from Left to Solve, see the [upstream license](attribution/open-math-agents/LICENSE) and [notice](attribution/open-math-agents/NOTICE). The source files identify the authors and adaptations.
+
+## Positive Fibonomial polynomials
+
+For every $m\ge 2$ the half-degree polynomial associated with the row of degree $2m$ has no integral root. The [Lean proof and short argument](fibonomial-rows/README.md) give one proof for all indices. An additional [written proof](fibonomial-rows/DyadicTriples.md) establishes irreducibility of the original rows for all degrees $6\cdot2^r$.
+
+## The balanced multipartite graph coefficient
+
+A [Lean proof and companion research draft](multipartite-at/README.md) study the Alon–Tarsi number for equal even parts. The formalized lower bound controls absolute Fourier mass. The separate product-cover argument treats cancellation in a range allowing the number of parts to grow quadratically with their size.
+
 ## Bounded representations by three signed squares
 
 A [computer-assisted research draft](bounded-squares/paper/last-exception.pdf) with [full verification materials](bounded-squares/README.md) gives an argument that 6563 is the largest positive exception in A390380. It combines an explicit estimate using the external critical-line theorem for real quadratic fields with a finite sieve. The draft awaits independent review.
