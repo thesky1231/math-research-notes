@@ -4,7 +4,7 @@ Research on lattice geometry, graph counting, approximation algorithms and signe
 
 ## Minimum dimensions for cut families in tensor geometry
 
-Two simple block designs can have the same parameters and optimal score while requiring very different Euclidean dimensions. A 15-point example with minimum dimensions 2 and 14 has a Lean proof. The written construction works for arbitrarily large sizes. For every nonempty union of complete Johnson layers we determine the optimum and the **least Euclidean dimension** that attains it. The score and correlation formulas allow arbitrary real multipliers on squared lengths. [Designs and certificates](tensor-cut-designs/README.md) · [Mixed layers](tensor-cut-designs/MixedLayers.md)
+Two simple block designs can have the same parameters and optimal score while requiring very different Euclidean dimensions. A 15-point example with minimum dimensions 2 and 14 has a Lean proof. The written construction works for arbitrarily large sizes. For every nonempty union of complete Johnson layers we determine the optimum and the **least Euclidean dimension** that attains it. The score and correlation formulas allow arbitrary real multipliers on squared lengths. With nonnegative weights, we classify exactly which minimum dimensions occur and prove that [three layers suffice](tensor-cut-designs/WeightedDimensions.md) to realize each one. [Designs and certificates](tensor-cut-designs/README.md) · [Mixed layers](tensor-cut-designs/MixedLayers.md)
 
 ## Sun's central binomial residue problem
 

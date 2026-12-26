@@ -194,7 +194,7 @@ on every applicable row. An `IsGreatest` statement simultaneously
 proves an upper bound and attainment. The dimension statements use
 `IsLeast` over dimensions of realizations of the optimal squared
 guarantee. Squaring preserves the order of nonnegative lengths.
-The dimension classification is for the unweighted objective only.
+The classification in this note treats the unweighted objective. The [weighted spectrum and exact algorithm](WeightedDimensions.md) treat the minimum dimension with nonnegative multipliers.
 These conclusions apply to unions of complete layers. Proper subsets
 of a single layer require separate hypotheses.
 

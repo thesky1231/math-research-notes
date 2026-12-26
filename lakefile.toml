@@ -71,4 +71,8 @@ roots = ["MO390539Research"]
 [[lean_lib]]
 name = "TensorCutDesigns"
 srcDir = "tensor-cut-designs"
-roots = ["JohnsonMix", "JohnsonRigidity", "SparseDesigns", "DesignData", "Core15", "Designs15", "Dimensions15"]
+roots = [
+  "JohnsonMix", "JohnsonRigidity", "BalancedGram", "BalancedSpectrum",
+  "WeightedShape", "WeightedGap", "WeightedWitnesses", "DimensionSpectrum",
+  "SparseDesigns", "DesignData", "Core15", "Designs15", "Dimensions15"
+]
