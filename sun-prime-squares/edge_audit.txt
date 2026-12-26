@@ -1,0 +1,11 @@
+SquareSigns.W_negative {p : ℕ} [Fact (Nat.Prime p)] (hp : 43 ≤ p) :
+  ∃ b, 2 * b + 1 < p ∧ (quadraticChar (ZMod p)) (W p b) = -1
+SquareSigns.both_boundaries {p : ℕ} [Fact (Nat.Prime p)] (hp : 43 ≤ p) {x : ℕ} (hx : x < p) :
+  SquareResidues.Hit p x 0 ∧ SquareResidues.Hit p x (p / 2)
+def SquareResidues.Hit : ℕ → ℕ → ℕ → Prop :=
+fun p x y => ∃ k, 1 ≤ k ∧ 2 * k ≤ (p ^ 2) ^ 2 + 6 ∧ (k.centralBinom + k) % p ^ 2 = x + p * y
+'SquareSigns.W_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareSigns.square_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareSigns.boundary_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareSigns.boundary_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareSigns.both_boundaries' depends on axioms: [propext, Classical.choice, Quot.sound]

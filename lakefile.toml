@@ -1,6 +1,6 @@
 name = "math_research_notes"
 version = "0.1.0"
-defaultTargets = ["GraphCounting", "TreeRipping", "DominatingPair", "LatticeColoring", "SmoothPrimeIndices", "PierceBlockBounds", "SunPrimeSquares", "BaranyaiLabels"]
+defaultTargets = ["GraphCounting", "TreeRipping", "DominatingPair", "LatticeColoring", "SmoothPrimeIndices", "PierceBlockBounds", "SunPrimeSquares", "BaranyaiLabels", "TensorCutDesigns"]
 
 [[require]]
 name = "mathlib"
@@ -60,10 +60,15 @@ srcDir = "pierce"
 [[lean_lib]]
 name = "SunPrimeSquares"
 srcDir = "sun-prime-squares"
-roots = ["A232898"]
+roots = ["A232898", "JointBound", "Edges"]
 leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
 
 [[lean_lib]]
 name = "BaranyaiLabels"
 srcDir = "baranyai-labels"
 roots = ["MO390539Research"]
+
+[[lean_lib]]
+name = "TensorCutDesigns"
+srcDir = "tensor-cut-designs"
+roots = ["JohnsonMix", "SparseDesigns", "DesignData", "Core15", "Designs15", "Dimensions15"]

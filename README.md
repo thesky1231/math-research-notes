@@ -2,9 +2,13 @@
 
 Research on lattice geometry, graph counting, approximation algorithms and signed binomial representations, with proofs, Lean sources and independent numerical checks. These are AI-assisted research notes published by the GitHub account owner. Codex assisted with the mathematical arguments, implementations, formalization and prior-work searches. The notes have not undergone peer review.
 
+## Minimum dimensions for cut families in tensor geometry
+
+Two simple block designs can have the same parameters and optimal score while requiring very different Euclidean dimensions. A 15-point example with minimum dimensions 2 and 14 has a Lean proof. The written construction works for arbitrarily large sizes. We also give the exact value and optimal correlation interval for any collection of complete Johnson layers. [Designs and certificates](tensor-cut-designs/README.md) · [Mixed layers](tensor-cut-designs/MixedLayers.md)
+
 ## Sun's central binomial residue problem
 
-For every prime $p$ the number of residue classes modulo $p^2$ missed by $\binom{2k}{k}+k$ within Sun's range has fourth power at most $21000p^7$. The relative proportion missed therefore tends to zero. The Lean file also gives three sufficient conditions for full coverage. [Results, proofs and finite experiments](sun-prime-squares/README.md)
+For every prime $p$ the number of residue classes modulo $p^2$ missed by $\binom{2k}{k}+k$ within Sun's range is at most $19p^{19/12}$. The relative proportion missed therefore tends to zero. The Lean file also gives three sufficient conditions for full coverage. [Results, proofs and finite experiments](sun-prime-squares/README.md)
 
 ## Modular colorings of uniform hypergraphs
 

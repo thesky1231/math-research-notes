@@ -1,0 +1,14 @@
+SquarePlane.uncovered_bound {p : ℕ} [Fact (Nat.Prime p)] (hp : 43 ≤ p) : (uncovered p).card ≤ 5 * p
+SquarePlane.collisions_le {p : ℕ} [Fact (Nat.Prime p)] (hp : 43 ≤ p) {d : ℕ} (hd : 0 < d) : (collisions p d).card ≤ d
+SquarePlane.total_parametric {p : ℕ} [Fact (Nat.Prime p)] (hp : 43 ≤ p) {K : ℕ} (hK : 0 < K) {R : ℝ} (hr : 0 ≤ R)
+  (hpow : 5 * ↑p ^ 3 ≤ R ^ 4) :
+  ↑(SquareResidues.omitted (p ^ 2)).card ≤ ↑K ^ 2 * (16 * (R + 6)) + 5 * ↑p * (↑(p / K) + 1)
+SquarePlane.prime_square_improved {p : ℕ} (hp : Nat.Prime p) :
+  (SquareResidues.omitted (p ^ 2)).card ^ 12 ≤ 19 ^ 12 * p ^ 19
+'SquarePlane.outside_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePlane.uncovered_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePlane.missing_uncovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePlane.collisions_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePlane.far_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePlane.total_parametric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePlane.prime_square_improved' depends on axioms: [propext, Classical.choice, Quot.sound]

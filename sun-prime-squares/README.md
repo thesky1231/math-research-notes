@@ -3,10 +3,10 @@
 How many classes modulo $p^2$ can fail to occur as $\binom{2k}{k}+k$ in the interval $1\le k$, $2k\le p^4+6$? Write $M(p^2)$ for this number. For every prime $p$ the Lean proof gives
 
 $$
-M(p^2)^4\le 21000\,p^7.
+M(p^2)^{12}\le 19^{12}p^{19}.
 $$
 
-In particular the proportion of omitted classes tends to zero along the primes. **Full coverage for every prime square remains open.** The original [OEIS A232898](https://oeis.org/A232898) asks about all positive moduli. Here we treat the plus sign in the first sentence of part (i).
+The omitted proportion is at most $19p^{-5/12}$ and tends to zero along the primes. The [joint bound](joint-bound.md) improves the earlier estimate $M(p^2)^4\le 21000p^7$ using incidences in the plane and repeated central binomial values. For every prime $p\ge43$ all residues with upper digit $0$ or $(p-1)/2$ occur [unconditionally](edge-rows.md). **Full coverage for every prime square remains open.** The original [OEIS A232898](https://oeis.org/A232898) asks about all positive moduli. Here we treat the plus sign in the first sentence of part (i).
 
 For $p\ge43$, write $h=(p-1)/2$ and form a quotient set in the prime field,
 
@@ -32,6 +32,8 @@ The local verification used Lean 4.33.1 and [Mathlib revision 0df444a](https://g
 ```sh
 lake build SunPrimeSquares
 lake env lean sun-prime-squares/Audit.lean
+lake env lean sun-prime-squares/AuditJoint.lean
+lake env lean sun-prime-squares/AuditEdges.lean
 ```
 
 [Audit.lean](Audit.lean) prints the statements and audits 18 declarations. [The recorded output](audit.txt) lists only `propext`, `Classical.choice` and `Quot.sound`. The numerical checks are independent of the Lean proofs.
