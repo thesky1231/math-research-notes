@@ -4,7 +4,7 @@ Research on lattice geometry, graph counting, approximation algorithms and signe
 
 ## Bounded representations by three signed squares
 
-For the proposed last exception 6563 in Erdős problem 1148, a [three-prime criterion and a smoothed estimate](bounded-squares/README.md) give an explicit upper bound. The written proof for $n\ge10^{30}$ uses the external Dedekind-zeta theorem. The sharp threshold remains open.
+A [computer-assisted research draft](bounded-squares/README.md) gives an argument that 6563 is the largest positive exception in A390380. It combines an explicit estimate using the external critical-line theorem for real quadratic fields with a finite sieve. The draft awaits independent review.
 
 ## Minimum dimensions for cut families in tensor geometry
 

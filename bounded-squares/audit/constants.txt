@@ -1,0 +1,3 @@
+Verified numerical inequalities for the analytic bounds.
+Reconstructed 133 intervals with 33303 prime and interval pairs.
+Run prime_windows.c separately for the full weight comparisons.

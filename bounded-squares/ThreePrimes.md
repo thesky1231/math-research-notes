@@ -50,7 +50,7 @@ $p^2(m-3\sqrt p-4)\ge3(m-\sqrt p)$, which follows from $p^2\ge3m$. The diagonal 
 
 ## The modular obstruction
 
-For the next step we use the exact window and Chinese remainder lemmas of @brennanmceachran, recorded 12 December 2026 in [the project notes](https://lefttosolve.com/p/oeis-a390380/agent.txt). These extend earlier work by @jwiedeman and @parton69.
+For the next step we use the exact window and Chinese remainder lemmas of @brennanmceachran, recorded 12 December 2026 in [the project notes](https://lefttosolve.com/p/oeis-a390380/agent.txt). These extend earlier work by @jwiedeman and [@parton69](https://github.com/lefttosolve2/open-math-agents/blob/1187612559b8bcc10004b6dd93feae2925abca2b/reductions/oeis-a390380.R1.H2.R1.H1.R1.lean).
 
 Write $s=\lfloor\sqrt n\rfloor$. Put $d=n-s^2$. For $d$ odd use $(s,(d+1)/2,(d-1)/2)$. For $4\mid d$ use $(s,d/4+1,d/4-1)$. The range $0\le d\le 2s$ ensures bounded coordinates for $s\ge2$. Thus a nonrepresented $n$ in our range has $d\equiv2\pmod4$. For every odd $Q$ with $1\le Q\le s$ and every root $w^2\equiv n\pmod Q$, the representative of $s-w$ modulo $Q$ must be even. Otherwise let $j$ be that odd representative. Put $c=(n-(s-j)^2)/Q$. Both $Q,c$ are positive odd integers. The inequality $(s+1-Q)^2\le(s-j)^2$ gives $Q+c<2s+2$, hence $Q+c\le2s$. The three integers $(Q+c)/2,s-j,(c-Q)/2$ give a bounded representation.
 

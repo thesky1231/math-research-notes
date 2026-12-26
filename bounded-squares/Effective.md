@@ -9,7 +9,7 @@ $$
 
 The proof uses the [three-prime criterion](ThreePrimes.md) and the critical-line theorem for Dedekind zeta functions of **real quadratic fields**. The latter is an external input. We cite the [December 2026 preprint and formalization](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026), the [Lean theorem](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Main.lean#L13-L18) and [Rubinstein's independent check](https://mrubinst.github.io/openai-erh-lean-check/). Equivalently, the argument below is an implication from that critical-line assertion. This note is a written proof. We have not recompiled the external theorem here.
 
-[Chojecki](https://arxiv.org/abs/2603.18087) proved the sufficiently-large assertion of [Erdős problem 1148](https://www.erdosproblems.com/1148) via equidistribution. The question in [MO 513036](https://mathoverflow.net/questions/513036/conditions-on-numbers-n-with-only-bad-representations-n-x2-y2-z2) asks for arithmetic criteria excluding possible exceptions. We give a numerical cutoff by a different method. The much sharper proposed last exception 6563 in [OEIS A390380](https://oeis.org/A390380) remains unresolved here.
+[Chojecki](https://arxiv.org/abs/2603.18087) gave a proof of the sufficiently-large assertion of [Erdős problem 1148](https://www.erdosproblems.com/1148) via equidistribution. The question in [MO 513036](https://mathoverflow.net/questions/513036/conditions-on-numbers-n-with-only-bad-representations-n-x2-y2-z2) asks for arithmetic criteria excluding possible exceptions. We give a numerical cutoff by a different method. The much sharper proposed last exception 6563 in [OEIS A390380](https://oeis.org/A390380) remains unresolved here.
 
 ## 1. The smoothed prime-ideal count
 
@@ -30,7 +30,13 @@ $$
 
 It is entire of order one and invariant under $s\mapsto1-s$. See [Counting zeros of Dedekind zeta functions, Section 2](https://arxiv.org/pdf/2102.04663#page=3) for these standard facts. Write $\rho$ for its zeros, with multiplicity. The Hadamard product centered at $1/2$, paired by $\rho\leftrightarrow1-\rho$, gives $\xi'/\xi(s)=\sum_\rho^*1/(s-\rho)$, where the star indicates that pairing. Indeed the paired factors in the centered variable are even and the remaining exponential factor must be constant by the functional equation. A central zero contributes its multiplicity times $1/(s-1/2)$.
 
-Since $\Re\rho=1/2$, the value at 2 gives
+The Euler product excludes zeros to the right of 1. To recall the boundary argument, for $\sigma>1$ and $t\ne0$ we have
+$$
+ 3A(\sigma)+4\Re A(\sigma+it)+\Re A(\sigma+2it)\ge0,
+$$
+since $3+4\cos v+\cos(2v)\ge0$ and the coefficients are nonnegative. If $1+it$ were a zero, multiplying by $\sigma-1$ and letting $\sigma\downarrow1$ would give at most $3-4<0$. The pole at 1 is simple and canceled in the completion. The functional equation now excludes zeros of $\xi$ on or to the left of the line $\Re s=0$.
+
+Since $\Re\rho=1/2$ by the cited theorem, the value at 2 gives
 
 $$
  \sum_\rho\frac1{|1+\rho|^2}

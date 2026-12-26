@@ -1,0 +1,8 @@
+[15015, 4000000)     3,999,943,637,444 cells     31 residuals
+[4000000, 64000000)     1,020,000,000,000,000 cells     9,942 residuals
+[64000000, 256000000)     15,360,000,000,000,000 cells     145,798 residuals
+Covered parameter cells 16383999943637444
+Checked residual witnesses 155771
+Largest witness modulus 409
+Position digest 4b22ae473063fb2d13a0ff37381cee4b51d921e0b7ec7b8d3a0cca2c695440c5
+Witness digest dd2935ae30724b7e6cd85a815764dbe873daf06ea61901680e5d11158ded54e9

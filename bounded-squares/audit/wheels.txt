@@ -1,0 +1,2 @@
+M=17, divisors=1, checked=289, retained=181, shortest=9, longest=13
+M=15015, divisors=31, checked=225450225, retained=13423727, shortest=576, longest=1419
