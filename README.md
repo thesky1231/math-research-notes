@@ -6,6 +6,10 @@ Research on lattice geometry, graph counting, approximation algorithms and signe
 
 A [computer-assisted research draft](bounded-squares/paper/last-exception.pdf) with [full verification materials](bounded-squares/README.md) gives an argument that 6563 is the largest positive exception in A390380. It combines an explicit estimate using the external critical-line theorem for real quadratic fields with a finite sieve. The draft awaits independent review.
 
+## Products with no isolated binary one
+
+For each positive integer $x$ and every finite exclusion set $F$, there is a positive $y$ outside $F$ with $y\le84x^{11}(|F|+1)^{12}$ such that every set bit of $xy$ has a set neighbor. This gives a [growth bound for the greedy walk A289194](binary-products/README.md). The question of whether the sequence is a permutation remains open in this work.
+
 ## Minimum dimensions for cut families in tensor geometry
 
 Two simple block designs can have the same parameters and optimal score while requiring very different Euclidean dimensions. A 15-point example with minimum dimensions 2, 4 and 14 has a Lean proof. An [infinite family](tensor-cut-designs/Intermediate.md) gives arbitrarily many distinct minimum dimensions with the same design parameters. For every nonempty union of complete Johnson layers we determine the optimum and the **least Euclidean dimension** that attains it. The score and correlation formulas allow arbitrary real multipliers on squared lengths. With nonnegative weights, we classify exactly which minimum dimensions occur and prove that [three layers suffice](tensor-cut-designs/WeightedDimensions.md) to realize each one. [Designs and certificates](tensor-cut-designs/README.md) · [Mixed layers](tensor-cut-designs/MixedLayers.md)

@@ -1,0 +1,13 @@
+The statement and selected binary-expansion lemmas in NioSeven.lean
+and NioSevenGrowth.lean are adapted from Left to Solve, copyright
+2026 Guillaume Baud and the Left to Solve contributors. They are
+distributed under the Apache License, Version 2.0. See LICENSE.
+
+Definitions from the A289194 formalization credited to Sudharsan Rajendiran
+https://github.com/lefttosolve2/open-math-agents/blob/1187612559b8bcc10004b6dd93feae2925abca2b/statements/oeis-a289194.lean
+
+Bit lemmas from Cameron-Lyons
+https://github.com/lefttosolve2/open-math-agents/blob/1187612559b8bcc10004b6dd93feae2925abca2b/proofs/oeis-a289194.R3.H2.lean
+
+The results are presented in a standalone namespace. Further bibliographic
+credit appears in README.md.

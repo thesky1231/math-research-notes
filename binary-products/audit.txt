@@ -1,0 +1,28 @@
+NioSeven.difference {m : ℕ} (A : Finset ℕ) (bounds : ∀ a ∈ A, a < 128 ^ m) (large : 84 ^ m < A.card) :
+  ∃ u ∈ A, ∃ v ∈ A, v < u ∧ NoIsolatedOne (u - v)
+NioSeven.polynomial {x : ℕ} (hx : 0 < x) : ∃ y, 0 < y ∧ y ≤ 84 * x ^ 11 ∧ NoIsolatedOne (x * y)
+NioSeven.count {x Y m : ℕ} (hx : 0 < x) (lim : x * Y < 128 ^ m) (S : Finset ℕ)
+  (contains : ∀ y ≤ Y, NoIsolatedOne (x * y) → y ∈ S) : Y + 1 ≤ 84 ^ m * S.card
+NioSeven.fresh {x : ℕ} (hx : 0 < x) (F : Finset ℕ) :
+  ∃ y, 0 < y ∧ y ∉ F ∧ y ≤ 84 * x ^ 11 * (F.card + 1) ^ 12 ∧ NoIsolatedOne (x * y)
+NioSeven.odd_fresh {x : ℕ} (hx : 0 < x) (F : Finset ℕ) :
+  have L := 256 * (Nat.clog 2 (x * (F.card + 1)) + 1);
+  ∃ y, Odd y ∧ y ∉ F ∧ y ≤ 84 * x ^ 11 * (L * (F.card + 1)) ^ 12 ∧ NoIsolatedOne (x * y)
+NioSeven.profile {a u e : ℕ → ℕ} (ha : IsSeq a) (odd : ∀ (i : ℕ), Odd (u i)) (parts : ∀ (i : ℕ), a i = 2 ^ e i * u i)
+  (N : ℕ) :
+  have D := (Finset.image u (Finset.range N)).card;
+  N ≤ D * (1 + 128 * 11 ^ (D + 1))
+NioSeven.odd_part_growth {a : ℕ → ℕ} (ha : IsSeq a) :
+  ∃ u e,
+    (∀ (i : ℕ), Odd (u i)) ∧
+      (∀ (i : ℕ), a i = 2 ^ e i * u i) ∧
+        ∀ (N : ℕ),
+          have D := (Finset.image u (Finset.range N)).card;
+          N ≤ D * (1 + 128 * 11 ^ (D + 1))
+'NioSeven.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NioSeven.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NioSeven.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NioSeven.fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NioSeven.odd_fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NioSeven.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NioSeven.odd_part_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
