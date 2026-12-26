@@ -1,5 +1,7 @@
 # Prime squares in Sun’s central binomial residue problem
 
+**For a relative-density-one set of primes, every class modulo $p^2$ occurs.** The [order and density argument](order-density.md) gives at most $O(X\log\log X/\log^2 X)$ exceptional primes up to $X$. It uses external Weil and prime-order results, including the recent Dedekind-zeta theorem. The [Lean implication](order-verification.md) keeps a character-sum estimate and an order-distribution statement as explicit hypotheses. The proof permits exceptional primes.
+
 How many classes modulo $p^2$ can fail to occur as $\binom{2k}{k}+k$ in the interval $1\le k$, $2k\le p^4+6$? Write $M(p^2)$ for this number. For every prime $p$ the Lean proof gives
 
 $$
@@ -38,6 +40,8 @@ lake env lean sun-prime-squares/AuditJoint.lean
 lake env lean sun-prime-squares/AuditEdges.lean
 lake env lean sun-prime-squares/AuditNoAffine.lean
 lake env lean sun-prime-squares/AuditProjections.lean
+lake env lean sun-prime-squares/AuditOrder.lean
+python sun-prime-squares/verify_quartic.py --csv sun-prime-squares/quartic.csv
 ```
 
 [Audit.lean](Audit.lean) prints the statements and audits 18 declarations. [The recorded output](audit.txt) lists only `propext`, `Classical.choice` and `Quot.sound`. The numerical checks are independent of the Lean proofs.

@@ -6,11 +6,13 @@ We study the vector optimization behind the antipodal placement method in arithm
 
 | Points $v$ | Block size | Number of blocks | Occurrences of each pair | Optimal norm | Minimum dimensions | Verification |
 |---:|---:|---:|---:|---:|---:|---|
-| 15 | 8 | 270 | 72 | 4 | 2 and 14 | Lean kernel |
-| 63 | 32 | 6,237 | 1,584 | 8 | 2 and 62 | Integer certificates and the argument below |
+| 15 | 8 | 270 | 72 | 4 | 2, 4 and 14 | Lean kernel |
+| 63 | 32 | 6,237 | 1,584 | 8 | 2, 8, 20 and 62 | Integer certificates and written proofs |
 | $q-1$, $q=4^r,\ r\ge3$ | $q/2$ | $3(q/2+1)(q-1)$ | $3(q/2+1)q/4$ | $\sqrt q$ | $2$ and $q-2$ | Mathematical proof below |
 
-A second result gives the exact optimal score and the range of optimal centroid lengths for any mixture of complete layers. It includes arbitrary layer multipliers. [Mixed layers](MixedLayers.md) · [Lean](JohnsonMix.lean)
+The [intermediate dimension construction](Intermediate.md) gives arbitrarily many distinct least dimensions with **one fixed set of parameters** for each example. For sufficiently large $q=4^r$, each proper subfield of size $s$ yields dimension $(q-s)/(s-1)$. The table includes the additional examples at 15 and 63 points.
+
+A second result gives the exact optimal score and the range of optimal centroid lengths for any mixture of complete layers. It includes arbitrary layer multipliers. [Mixed layers](MixedLayers.md) · [Weighted dimension spectrum](WeightedDimensions.md) · [Lean](DimensionSpectrum.lean)
 
 ## 1. What the dimension measures
 
@@ -133,6 +135,7 @@ Run from the repository root with the pinned Lean and Mathlib versions:
 ```sh
 lake build TensorCutDesigns
 python tensor-cut-designs/verify_designs.py
+python tensor-cut-designs/verify_intermediate.py
 ```
 
 The Lean statements for the small example have no tensor-price hypotheses. The general existence proof using random permutations, the character construction for arbitrary fields of order $4^r$, and the row-count lower bound are written arguments. The estimates here describe the geometric optimization, with [arithmetic tensor geometry](https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026) providing the context. Our results are independent of the validity of that preprint.

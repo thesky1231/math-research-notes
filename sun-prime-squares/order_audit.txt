@@ -1,0 +1,37 @@
+def OrderBridge.Full : ℕ → Prop :=
+fun p => ∀ r < p ^ 2, ∃ k, 1 ≤ k ∧ 2 * k ≤ (p ^ 2) ^ 2 + 6 ∧ (k.centralBinom + k) % p ^ 2 = r
+def OrderBridge.AllCosets : (p : ℕ) → ℕ → [Fact (Nat.Prime p)] → Prop :=
+fun p q [Fact (Nat.Prime p)] =>
+  ∀ (y : ℕ), 2 * y < p → ∀ (c : ZMod p), c ≠ 0 → ∃ d, 2 * d < p ∧ d ≠ y ∧ SquareSigns.candidate c y d ^ q = 1
+def OrderBridge.PairInput : Prop :=
+∀ (p : ℕ) [inst : Fact (Nat.Prime p)], 31 ^ 4 ≤ p → WeilPairs p (window p)
+def OrderBridge.WeilPairs : (p : ℕ) → ℕ → [Fact (Nat.Prime p)] → Prop :=
+fun p K [Fact (Nat.Prime p)] =>
+  ∀ (y : ℕ),
+    2 * y < p →
+      ∀ (χ : DirichletCharacter ℂ p),
+        χ ≠ 1 → ∀ (s t : ℕ), s < K → t < s → ‖∑ z, shifted χ y s z * (starRingEnd ℂ) (shifted χ y t z)‖ ≤ err p s t
+def OrderBridge.SparseOrderInput : Prop :=
+Filter.Tendsto (fun X => ↑(shortOrder X).card / ↑X.primeCounting) Filter.atTop (nhds 0)
+def OrderBridge.SmallFourthInput : Prop :=
+∀ (p : ℕ) [inst : Fact (Nat.Prime p)], 43 ≤ p → p < 31 ^ 4 → p % 4 = 1 → AllCosets p ((p - 1) / 4)
+OrderBridge.full_of_cosets {p : ℕ} [Fact (Nat.Prime p)] (hp : 43 ≤ p) (all : AllCosets p (orderOf 16)) : Full p
+OrderBridge.cover_from_weil {p : ℕ} [Fact (Nat.Prime p)] (hp : 43 ≤ p) {K : ℕ} (hk : 2 ≤ K) (short : K ≤ p / 2)
+  (weil : WeilPairs p K) (rank : ↑(p - 1 - orderOf 16) * packet p K < ↑(orderOf 16) * ↑(p / 2)) : Full p
+OrderBridge.large_order {p : ℕ} [Fact (Nat.Prime p)] (hp : 31 ^ 4 ≤ p) (weil : WeilPairs p (window p))
+  (ord : 2 * (↑p ^ (↑8)⁻¹) ^ 7 ≤ ↑(orderOf 16) ∨ p - 1 ≤ 4 * orderOf 16) : Full p
+OrderBridge.quartic_family (weil : PairInput) (finite : SmallFourthInput) {p : ℕ} [Fact (Nat.Prime p)] (hp : 43 ≤ p)
+  (res : p % 4 = 1) (ord : orderOf 16 = (p - 1) / 4) : Full p
+OrderBridge.density_one (weil : PairInput) (ord : SparseOrderInput) :
+  Filter.Tendsto (fun X => ↑(covered X).card / ↑X.primeCounting) Filter.atTop (nhds 1)
+'OrderBridge.full_of_cosets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderBridge.principal_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderBridge.cosets_of_character_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderBridge.shifted_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderBridge.moment_of_weil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderBridge.cover_from_weil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderBridge.threshold_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderBridge.large_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderBridge.quartic_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderBridge.exceptions_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderBridge.density_one' depends on axioms: [propext, Classical.choice, Quot.sound]
