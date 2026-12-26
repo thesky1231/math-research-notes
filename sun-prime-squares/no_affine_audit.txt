@@ -1,0 +1,10 @@
+QuotientInterpolation.no_affine_interpolation.{u_1} {K : Type u_1} [Field K] {p : ℕ} [CharP K p] {d : ℕ} (hd : 53 ≤ d)
+  (hp : 4 * d < p) (g : Polynomial K) (degree : g.natDegree ≤ 24)
+  (recurrence :
+    ∀ (i : ℕ),
+      1 ≤ i →
+        i < d →
+          Polynomial.eval (↑i + 1) g * ↑i ^ 12 * (2 * ↑d - 2 * ↑i - 1) ^ 12 =
+            Polynomial.eval (↑i) g * (↑d - ↑i) ^ 12 * (2 * ↑i + 1) ^ 12) :
+  g = 0
+'QuotientInterpolation.no_affine_interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]

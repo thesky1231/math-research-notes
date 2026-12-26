@@ -58,6 +58,151 @@ $$
 
 For a nonnegative multiplier on the unsquared norm, square the multiplier in this formula and take the square root of the result. These are the best guarantees over placements. Individual profiles of tensor decomposition ranks require additional arguments.
 
+## The minimum dimension for all unweighted mixtures
+
+For the dimension parameter in [Open Problem 4.1](https://zenodo.org/records/25313109), take the least dimension of a placement attaining the unweighted score at the top of this note. Write $\Sigma=\sum_i p_i$ and $\ell=l=-1/(L-1)$. A layer is **flat** at a given placement if all its rows have the same squared norm.
+
+Call the active layers with $\Delta_s<0$, $\Delta_s=0$ and $\Delta_s>0$
+negative, critical and positive, respectively. We measure dimension in
+real Euclidean space. The four cases below are disjoint.
+
+| Active layers | Minimum dimension |
+|---|---|
+| No negative layer | $1$ |
+| A negative layer, no positive layer | $L-1$ |
+| Both signs, with $L\le3$ or some $0<s<L$ satisfying $2s\ne L$ | $L$ |
+| Both signs, only endpoints and the balanced layer, $L\ge4$ | $1$ if $L=4$, otherwise $L-1$ |
+
+**Dimension theorem.** This table is exact for every nonempty $F$. In the third case every optimum has
+identity Gram matrix. If $F$ consists of a single negative layer, it forces the regular simplex.
+
+### What one exchange detects
+
+Let $G_{ij}=\langle p_i,p_j\rangle$.
+Suppose a complete layer of size $s$ has equal scores in all rows.
+Fix $i\ne j$ and put $d_k=\langle p_k,p_i-p_j\rangle$.
+Comparing $T\cup\{i\}$ with $T\cup\{j\}$ gives
+$$
+ \langle\Sigma,p_i-p_j\rangle=2\sum_{k\in T}d_k
+$$
+for each $(s-1)$-set $T$ disjoint from $i,j$. When $2\le s\le L-2$,
+exchanging just one member of $T$ shows $d_k=d$ for all $k\ne i,j$.
+Since $d_i+d_j=0$,
+$$
+ \langle\Sigma,p_i-p_j\rangle=(L-2)d=2(s-1)d .
+$$
+Thus $d=0$ if $2s\ne L$. It also vanishes if the Gram row sums
+$\langle\Sigma,p_i\rangle$ are constant. Constant row sums follow from
+$\Sigma=0$, or from a flat singleton layer, including its complement.
+
+If all such differences vanish, every off-diagonal entry has the same
+value $c$ by symmetry. For $L\le3$ the same conclusion follows from equal
+row sums alone, because at most one term remains after canceling $d_i+d_j$.
+
+### The first three cases
+
+If all slopes are nonnegative, identical vectors attain the optimum.
+
+Suppose some slopes are negative and none are positive. A regular simplex
+attains the optimum at $c=\ell$. If every slope is negative, the largest
+slope determines the worst layer at that endpoint. Its average forces
+$c=\ell$, hence $\Sigma=0$, and that layer must be flat. A negative
+layer is internal ($2\le s\le L-2$) unless $L\le3$. The exchange argument
+therefore forces the simplex, of rank $L-1$.
+
+If a critical layer also occurs, the optimum equals $L$, its critical
+layer is flat and a negative layer enforces $c\le0$. Every internal
+critical layer is unbalanced, so the Gram matrix has constant off-diagonal
+entry $c$. Its restriction to the zero-sum subspace is $(1-c)I$,
+giving dimension at least $L-1$.
+
+The only possible critical singleton layer or its complement has $L=4$.
+Now the negative layer is $s=2$. The singleton layer forces equal row
+sums, and the three balanced rows
+$$
+ \Sigma-2(p_1+p_j),\qquad j=2,3,4
+$$
+are mutually orthogonal. To see this, equal row sums and the unit diagonal
+give $G_{ij}=G_{kl}$ for opposite pairs. The inner product of two displayed
+rows is a difference of squared distances between opposite pairs and is
+zero. All three squared norms are at least 4, giving the required lower
+bound of three dimensions.
+
+When both signs occur, $c=0$ at the optimum. Every layer then has average $L$ and minimum at least $L$, so every layer is flat.
+An unbalanced internal layer forces all off-diagonal entries to be zero.
+A singleton or its complement does the same in combination with any
+internal negative layer. For $L\le3$ the negative layer gives the
+constant row sums directly. Thus the third case has minimum dimension
+$L$, attained by an orthonormal basis.
+
+### The exceptional strict mixture
+
+Here $L$ is even, $F$ contains $L/2$ and at least one endpoint, and
+there are no other layers. At $L=4$ the one-dimensional signs
+$(-1,1,1,1)$ attain all required squared scores of 4.
+
+Let $L\ge6$ be even. The balanced exchange relation gives an additive
+form for every optimal Gram matrix. Set
+$$
+ a_i=\frac{\langle\Sigma,p_i\rangle-1}{L-2}.
+$$
+Then $\sum_i a_i=0$ because $\|\Sigma\|^2=L$, and for distinct $i,j,k$
+the exchange relation implies $G_{ki}-G_{kj}=a_i-a_j$.
+Subtracting $a_i+a_j$ from $G_{ij}$ leaves a common off-diagonal
+constant, which must vanish by the row sums. Cauchy–Schwarz gives
+$$
+ a_i\le\frac{\sqrt L-1}{L-2}<\frac12.
+$$
+For $\sum_i x_i=0$ this yields
+$$
+ x^\top Gx=\sum_i(1-2a_i)x_i^2 .
+$$
+The form is positive definite on the zero-sum subspace, so the rank
+is at least $L-1$.
+
+For attainment, take a unit vector $e$ and a centered regular simplex
+$q_2,\ldots,q_L$ in its orthogonal complement of dimension $L-2$.
+Put $t=1/(\sqrt L+1)$ and take
+$$
+ p_1=e,\qquad p_i=t e+\sqrt{1-t^2}\,q_i \quad(2\le i\le L).
+$$
+Their sum is $\sqrt L\,e$. All balanced rows have equal norm by symmetry
+and reversal, so their common squared norm is $L$ by the single-orbit
+identity. This construction has dimension $L-1$.
+
 ## Verification and credit
 
-[JohnsonMix.lean](JohnsonMix.lean) proves the mean identity, the simultaneous construction, the unweighted and weighted optima and the parameter interval. The file also treats empty families as vacuous inequalities and the zero- and one-point squared-score cases separately. It uses Mathlib with no external tensor theorems. Its comments identify the original single-layer result. OpenAI Codex assisted with the mathematics and Lean proofs. This note has not been independently peer reviewed.
+The two files below are independent of the author's code. They use
+Mathlib's real inner product spaces. The orbit mean has a new proof
+by permutation invariance and a calculation with the all-ones matrix.
+The original theorem and author are credited in the file header.
+
+* [JohnsonMix.lean](JohnsonMix.lean) contains `orbit_sum`,
+  `equicorrelated`, `unweighted_maximum`, `unweighted_norm_maximum`,
+  `mixed_centroid`, `weighted_maximum`, `weighted_norm_maximum` and
+  `optimal_correlations`. The last theorem gives the exact range of
+  possible correlations of actual optimizers. The degenerate input
+  statements are `empty_layers` and `tiny_maximum`.
+* [JohnsonRigidity.lean](JohnsonRigidity.lean) imports the first file.
+  It proves `single_layer`, `subcritical_shape`, `mixed_orthonormal`,
+  `strict_dimension` and `all_dimensions`, including the four-vector
+  exception and a construction in $L-1$ coordinates for the larger
+  exceptional families.
+
+The namespace is `JohnsonMix` throughout. A guarantee is a lower bound
+on every applicable row. An `IsGreatest` statement simultaneously
+proves an upper bound and attainment. The dimension statements use
+`IsLeast` over dimensions of realizations of the optimal squared
+guarantee. Squaring preserves the order of nonnegative lengths.
+The dimension classification is for the unweighted objective only.
+These conclusions apply to unions of complete layers. Proper subsets
+of a single layer require separate hypotheses.
+
+Run `lake build TensorCutDesigns` from the repository root. The theorem
+`JohnsonMix.all_dimensions` uses only `propext`, `Classical.choice` and
+`Quot.sound`. The independent [rational check](verify_mixed_layers.py)
+compares the score formula with all breakpoints of the affine envelope
+in 6,096 examples. Run `python tensor-cut-designs/verify_mixed_layers.py`.
+
+OpenAI Codex assisted with the mathematics and Lean proofs. This note
+has not been independently peer reviewed.

@@ -4,11 +4,11 @@ Research on lattice geometry, graph counting, approximation algorithms and signe
 
 ## Minimum dimensions for cut families in tensor geometry
 
-Two simple block designs can have the same parameters and optimal score while requiring very different Euclidean dimensions. A 15-point example with minimum dimensions 2 and 14 has a Lean proof. The written construction works for arbitrarily large sizes. We also give the exact value and optimal correlation interval for any collection of complete Johnson layers. [Designs and certificates](tensor-cut-designs/README.md) · [Mixed layers](tensor-cut-designs/MixedLayers.md)
+Two simple block designs can have the same parameters and optimal score while requiring very different Euclidean dimensions. A 15-point example with minimum dimensions 2 and 14 has a Lean proof. The written construction works for arbitrarily large sizes. For every nonempty union of complete Johnson layers we determine the optimum and the **least Euclidean dimension** that attains it. The score and correlation formulas allow arbitrary real multipliers on squared lengths. [Designs and certificates](tensor-cut-designs/README.md) · [Mixed layers](tensor-cut-designs/MixedLayers.md)
 
 ## Sun's central binomial residue problem
 
-For every prime $p$ the number of residue classes modulo $p^2$ missed by $\binom{2k}{k}+k$ within Sun's range is at most $19p^{19/12}$. The relative proportion missed therefore tends to zero. The Lean file also gives three sufficient conditions for full coverage. [Results, proofs and finite experiments](sun-prime-squares/README.md)
+For every prime $p$ the number of residue classes modulo $p^2$ missed by $\binom{2k}{k}+k$ within Sun's range is at most $19p^{19/12}$. The relative proportion missed therefore tends to zero. The Lean file also gives three sufficient conditions for full coverage. A [further asymptotic argument](sun-prime-squares/quotient-estimate.md) sharpens the exponent from $19/12$ to $25/18$ up to logarithmic factors. This last argument is only partially formalized. [Results, proofs and finite experiments](sun-prime-squares/README.md)
 
 ## Modular colorings of uniform hypergraphs
 

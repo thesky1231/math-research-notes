@@ -1,0 +1,3 @@
+import NoAffine
+#check QuotientInterpolation.no_affine_interpolation
+#print axioms QuotientInterpolation.no_affine_interpolation

@@ -60,7 +60,7 @@ srcDir = "pierce"
 [[lean_lib]]
 name = "SunPrimeSquares"
 srcDir = "sun-prime-squares"
-roots = ["A232898", "JointBound", "Edges"]
+roots = ["A232898", "JointBound", "Edges", "NoAffine", "Projections"]
 leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
 
 [[lean_lib]]
@@ -71,4 +71,4 @@ roots = ["MO390539Research"]
 [[lean_lib]]
 name = "TensorCutDesigns"
 srcDir = "tensor-cut-designs"
-roots = ["JohnsonMix", "SparseDesigns", "DesignData", "Core15", "Designs15", "Dimensions15"]
+roots = ["JohnsonMix", "JohnsonRigidity", "SparseDesigns", "DesignData", "Core15", "Designs15", "Dimensions15"]

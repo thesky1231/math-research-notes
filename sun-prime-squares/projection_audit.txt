@@ -1,0 +1,9 @@
+def SquareProjection.dataPairs : (p : ℕ) → [Fact (Nat.Prime p)] → Finset (ZMod p × ZMod p) :=
+fun p [Fact (Nat.Prime p)] => Finset.image (fun r => (↑(r % p).centralBinom, ↑(r / p))) (SquareResidues.omitted (p ^ 2))
+SquareProjection.projected_bound {p : ℕ} [Fact (Nat.Prime p)] (T : Finset (ZMod p)) (zero : 0 ∈ T)
+  (cover :
+    ∀ (z : ZMod p), z ≠ 0 → z ∉ T → ∃ b j, 2 * b + 1 < p ∧ 2 * j + 1 < p ∧ SquareSigns.W p b = z * SquareSigns.W p j) :
+  ((p + 1) / 2 - T.card) * (dataPairs p).card ≤ ((p + 1) / 2 - 1) * T.card
+'SquareProjection.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareProjection.project_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareProjection.projected_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
