@@ -1,4 +1,4 @@
-"""Check the complete row theorem against fixed upstream sources using Lean.
+"""Check the dyadic, prime-index and cofactor row theorems with pinned Lean sources.
 
 The two unneeded top-level conjecture declarations are excluded before
 compilation. The original fibPoly definition and the reciprocal criterion
@@ -51,10 +51,22 @@ def assemble(checkout):
     split = split.split("theorem main :", 1)[0] + "\nend OMA.R_oeis_a010048_R2"
     discriminant = discriminant.split("theorem OMA.solution :", 1)[0]
     sections = [statement, split, criterion, discriminant]
-    text = "import Mathlib\nimport FibTriplePrime\nimport FibPrimeFamilies\n"
+    text = """import FibTriplePrime
+import FibStrongDegree
+import Mathlib.Tactic.ComputeDegree
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Data.Rat.Lemmas
+import Mathlib.Algebra.Polynomial.SpecificDegree
+import Mathlib.Algebra.Polynomial.RingDivision
+import Mathlib.Algebra.Polynomial.Eval.Irreducible
+import FibIndexTransfer
+import FibScaledCheck
+import FibPrimeCofactors
+"""
     for name, part in zip(FILES, sections):
         text += block(name, part)
     text += block("FibRowTheorem", (HERE / "FibRowTheorem.lean").read_text(encoding="utf-8"))
+    text += block("FibIndexRows", (HERE / "FibIndexRows.lean").read_text(encoding="utf-8"))
     if re.search(r"\b(sorry|admit|axiom|sorryAx|native_decide)\b", text):
         raise ValueError("Unexpected placeholder or declaration in combined source")
     return text
@@ -65,7 +77,8 @@ def main():
     parser.add_argument("--oma", type=Path, help="Local Open Math Agents checkout at the pinned revision")
     args = parser.parse_args()
     text = assemble(args.oma)
-    subprocess.run(["lake", "build", "FibTriplePrime", "FibPrimeFamilies"], cwd=ROOT, check=True)
+    subprocess.run(["lake", "build", "FibTriplePrime", "FibStrongDegree", "FibIndexTransfer",
+                    "FibScaledCheck", "FibPrimeCofactors"], cwd=ROOT, check=True)
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "FibRowCheck.lean"
         path.write_bytes(text.encode("utf-8"))
@@ -77,7 +90,11 @@ def main():
     print(output, end="")
     result.check_returncode()
     for theorem in ("irreducible_row", "Gap.positive_row_high_order",
-                    "Gap.positive_row_minus", "Gap.positive_row_plus"):
+                    "Gap.positive_row_minus", "Gap.positive_row_plus",
+                    "Gap.positive_row_six_minus", "Gap.positive_row_802",
+                    "Gap.positive_row_binary_minus", "Gap.positive_row_binary_plus",
+                    "Gap.positive_row_scaled_minus_43", "Gap.positive_row_cofactor",
+                    "Gap.positive_row_cofactor_tail"):
         expected = f"'FibRoot.Triples.{theorem}' depends on axioms: [propext, Classical.choice, Quot.sound]"
         if expected not in output:
             raise RuntimeError(f"Unexpected axiom report for {theorem}")

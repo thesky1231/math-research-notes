@@ -21,6 +21,8 @@ A [factor-degree restriction](DegreeGap.md) gives three additional irreducibilit
 
 A [two-prime criterion using odd Fibonacci ranks](OddRank.md) handles additional even degrees. Its [Lean verification](FibRankRows.lean) includes both degree 54 and degree 40,895,488. A separate computation checks 1,718 distinct even degrees for primes through 100,000.
 
+The [binary and mod-five tests](BinaryOrders.md) prove irreducibility at degree 802 and throughout a family with prime half-degree $6b-1$. [Scaled-index criteria](ScaledIndices.md) include prime and composite half-degrees. A [separate restriction](Balanced.md) handles factor degrees for indices divisible by three. The [axiom report](FibIndexRows.log) covers the final statements about the original polynomials, including the concrete example.
+
 ## 1. A recurrence
 
 Put $c(n,k)=0$ outside $0\le k\le n$. For even $n$ we have
