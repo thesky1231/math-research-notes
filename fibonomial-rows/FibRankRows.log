@@ -1,0 +1,12 @@
+FibRoot.Rank.row_54 : Irreducible (fibPoly 54)
+FibRoot.Rank.row_40895488 : Irreducible (fibPoly 40895488)
+'FibRoot.Rank.row_54' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibRoot.Rank.row_40895488' depends on axioms: [propext, Classical.choice, Quot.sound]
+FibRoot.Rank.positive_row_two_primes {p h r t : ℕ} [Fact (Nat.Prime p)] (hp₅ : p ≠ 5) (ho : Odd h) (hd : h ∣ p + 1)
+  (hz : p ∣ Nat.fib h) (hr : ∀ (j : ℕ), 0 < j → j < h → ¬p ∣ Nat.fib j) (ht : Odd t) (hp : p = 4 * 2 ^ r * t + 1)
+  (test : TorusTest p h (2 ^ r)) : Irreducible (fibPoly (2 * (h * 2 ^ r)))
+FibRoot.Rank.positive_row_prime_pair {p h r t : ℕ} [Fact (Nat.Prime p)] (hh : Nat.Prime h) (hph : p + 1 = 2 * h)
+  (h₅ : ¬IsSquare 5) (ht : Odd t) (hp : p = 4 * 2 ^ r * t + 1) : Irreducible (fibPoly (2 * (h * 2 ^ r)))
+'FibRoot.Rank.original_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibRoot.Rank.positive_row_two_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibRoot.Rank.positive_row_prime_pair' depends on axioms: [propext, Classical.choice, Quot.sound]

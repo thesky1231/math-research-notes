@@ -19,6 +19,8 @@ A [separate argument](DyadicTriples.md) rules out all nontrivial factors for the
 
 A [factor-degree restriction](DegreeGap.md) gives three additional irreducibility criteria for rows of degree $2m$ with $m$ prime. One covers all primes $m>11$ for which the order of $5$ modulo $m$ is at least $(m-1)/2$. The [second Left to Solve submission](https://github.com/lefttosolve2/open-math-agents/pull/380081) reduces the higher-degree obstruction by separating common roots modulo two. Its contents predate these stronger degree estimates.
 
+A [two-prime criterion using odd Fibonacci ranks](OddRank.md) handles additional even degrees. Its [Lean verification](FibRankRows.lean) includes both degree 54 and degree 40,895,488. A separate computation checks 1,718 distinct even degrees for primes through 100,000.
+
 ## 1. A recurrence
 
 Put $c(n,k)=0$ outside $0\le k\le n$. For even $n$ we have

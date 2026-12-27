@@ -10,7 +10,7 @@ For adaptations of Lean code from Left to Solve, see the [upstream license](attr
 
 ## Positive Fibonomial polynomials
 
-For every $m\ge 2$ the half-degree polynomial associated with the row of degree $2m$ has no integral root. The [Lean proof and short argument](fibonomial-rows/README.md) give one proof for all indices. A [second Lean theorem](fibonomial-rows/DyadicTriples.md) establishes irreducibility of the original rows for all degrees $6\cdot2^r$. The [factor-degree bounds](fibonomial-rows/DegreeGap.md) also give three criteria for prime half-degrees.
+For every $m\ge 2$ the half-degree polynomial associated with the row of degree $2m$ has no integral root. The [Lean proof and short argument](fibonomial-rows/README.md) give one proof for all indices. A [second Lean theorem](fibonomial-rows/DyadicTriples.md) establishes irreducibility of the original rows for all degrees $6\cdot2^r$. The [factor-degree bounds](fibonomial-rows/DegreeGap.md) also give three criteria for prime half-degrees. An [odd-rank test](fibonomial-rows/OddRank.md) combines two modular constraints and proves further rows irreducible, including degree 40,895,488.
 
 ## The balanced multipartite graph coefficient
 
