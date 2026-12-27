@@ -1,6 +1,6 @@
 name = "math_research_notes"
 version = "0.1.0"
-defaultTargets = ["GraphCounting", "TreeRipping", "DominatingPair", "LatticeColoring", "SmoothPrimeIndices", "PierceBlockBounds", "SunPrimeSquares", "BaranyaiLabels", "TensorCutDesigns", "BoundedSquares", "BinaryProducts", "FibonomialRows", "AngularBudget"]
+defaultTargets = ["GraphCounting", "TreeRipping", "DominatingPair", "LatticeColoring", "SmoothPrimeIndices", "PierceBlockBounds", "SunPrimeSquares", "BaranyaiLabels", "TensorCutDesigns", "BoundedSquares", "BinaryProducts", "FibonomialRows", "AngularBudget", "BeattyReturns"]
 
 [[require]]
 name = "mathlib"
@@ -99,4 +99,10 @@ roots = ["FibInput", "FibArithmetic", "FibTransform", "FibObstruction", "FibAudi
 name = "AngularBudget"
 srcDir = "angular-budget"
 roots = ["AngularLaw", "WidthLimit", "AngularProbe", "AngularAudit"]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
+
+[[lean_lib]]
+name = "BeattyReturns"
+srcDir = "beatty-returns"
+roots = ["SignedReturns"]
 leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }

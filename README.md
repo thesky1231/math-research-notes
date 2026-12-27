@@ -4,6 +4,10 @@ Research on lattice geometry, graph counting, approximation algorithms and signe
 
 For adaptations of Lean code from Left to Solve, see the [upstream license](attribution/open-math-agents/LICENSE) and [notice](attribution/open-math-agents/NOTICE). The source files identify the authors and adaptations.
 
+## Common Beatty terms for $\sqrt2$ and $\sqrt3$
+
+A [signed return criterion](beatty-returns/Returns.md) reduces the open oscillation problem for OEIS A346308 to two logarithmic tests. The Lean proof also gives a sufficient bounded-return condition for infinitely many exact zeros. A separate [integer certificate](beatty-returns/README.md) verifies a zero at index 113618062649113372595359009036 and discrepancies of $-191$ and $642$ at larger indices.
+
 ## Random rotations and intersections
 
 [Angular budget tests](angular-budget/README.md) show why directional widths alone cannot solve the scalar drift problem. A second Lean identity recovers the harmonic correction from the costs of comparison with translated disks. A written example separates the second-step behavior of two smooth profiles with identical first-step widths.
