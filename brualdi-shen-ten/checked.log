@@ -1,0 +1,6 @@
+Five-column profile count 12904 accepted 10332
+Profiles modulo symmetry (irreducible, universal) [((False, False), 13), ((False, True), 45), ((True, False), 8), ((True, True), 41)]
+Star pairs with one fixed: 30240 unexcluded: 120
+first residuals 137 {'balanced4': 2, 'needs repeated column lift': 3, 'separator': 56, 'seven': 78, 'star': 1}
+second residuals 245 {'balanced4': 2, 'needs repeated column lift': 2, 'separator': 130, 'seven': 112, 'star': 1}
+All local witnesses and separation certificates verified.
